@@ -2,9 +2,240 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>Test association</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cœur & Conscience — Des rencontres qui donnent naissance à des projets</title>
+  <meta name="description" content="Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action pour favoriser l'autonomie et le discernement.">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c4a35'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5ebd9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Bonjour, le site est en ligne.</h1>
+
+  <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+  <header class="entete">
+    <a class="marque" href="/" aria-label="Cœur & Conscience, retour à l'accueil">
+      <span class="marque-pastille" aria-hidden="true"></span>
+      Cœur & Conscience
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <button class="menu-bouton" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu" class="menu">
+        <li><a href="#vision">Notre vision</a></li>
+        <li><a href="#projets">Nos projets</a></li>
+        <li><a href="#participer">Participer</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-texte">
+        <p class="sur-titre">Association loi 1901 · Rocamadour</p>
+        <h1>Des rencontres qui donnent naissance à des projets.</h1>
+        <p class="chapeau">
+          Cœur & Conscience est née d'une conviction : chaque être humain possède en lui 
+          des ressources et des compétences qui ne demandent qu'à être reconnues, 
+          développées et partagées.
+        </p>
+        <p class="actions-hero">
+          <a class="bouton" href="#participer">Rejoindre la dynamique</a>
+          <a class="lien-fleche" href="#vision">Découvrir notre raison d'être</a>
+        </p>
+      </div>
+      <figure class="hero-figure">
+        <div class="image-placeholder">
+          <p>Espace pour une illustration<br><small>(ex: une carte de voyage dessinée à la main)</small></p>
+        </div>
+        <figcaption>
+          <span class="cachet" aria-hidden="true">Cœur<br>&<br>Conscience</span>
+          "Passer d'une manière de vivre fondée sur la peur à une manière d'agir fondée sur l'amour."
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 4 DIMENSIONS -->
+    <section class="dimensions">
+      <div class="dimension-item">
+        <h3>Se rencontrer</h3>
+        <p>Créer des espaces de dialogue, de découverte et de coopération.</p>
+      </div>
+      <div class="dimension-item">
+        <h3>Transmettre</h3>
+        <p>Organiser des conférences, des ateliers et des échanges de connaissances.</p>
+      </div>
+      <div class="dimension-item">
+        <h3>Accompagner</h3>
+        <p>Soutenir l'émergence de projets favorisant l'autonomie de leurs porteurs.</p>
+      </div>
+      <div class="dimension-item">
+        <h3>Coopérer</h3>
+        <p>Mettre en relation les personnes et les acteurs locaux pour mutualiser les ressources.</p>
+      </div>
+    </section>
+
+    <!-- VISION / VALEURS -->
+    <section id="vision" class="mission">
+      <div class="mission-texte">
+        <p class="sur-titre">Notre raison d'être</p>
+        <h2>Accompagner sans rendre dépendant.</h2>
+        <p>
+          Nous souhaitons créer les conditions permettant aux personnes de se rencontrer, 
+          de partager leurs connaissances et de devenir actrices de leur propre vie. 
+          Il ne s'agit pas seulement d'aider ou de financer, mais de permettre à ceux 
+          qui portent des projets de développer les moyens de les faire vivre.
+        </p>
+        <p>
+          Une dimension essentielle de Cœur & Conscience est la volonté de réconcilier 
+          ce que l'on sépare souvent : l'humain, l'entrepreneuriat, la spiritualité 
+          et l'action concrète. Cette dimension spirituelle n'est pas une appartenance 
+          religieuse, mais une manière d'être au monde.
+        </p>
+        
+        <div class="valeurs">
+          <h3>Nos valeurs</h3>
+          <ul class="liste-engagements">
+            <li><strong>L'amour et l'unité :</strong> reconnaître la valeur de chaque personne.</li>
+            <li><strong>L'autonomie et la liberté :</strong> encourager chacun à trouver sa propre voie.</li>
+            <li><strong>Le discernement :</strong> développer sa capacité à comprendre et choisir.</li>
+            <li><strong>La coopération :</strong> mettre en commun compétences et ressources.</li>
+            <li><strong>La transmission :</strong> partager les savoirs pour permettre de progresser.</li>
+            <li><strong>L'ouverture :</strong> accueillir la diversité des parcours et des cultures.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets" class="actions">
+      <header class="actions-entete">
+        <p class="sur-titre">Nos initiatives</p>
+        <h2>Des projets en construction.</h2>
+        <p class="intro-projets">
+          L'association développe une démarche collective reposant sur les rencontres. 
+          Voici les pistes et projets actuellement portés ou soutenus par le collectif. 
+          <em>La plupart de ces initiatives sont en cours de réflexion ou de préparation.</em>
+        </p>
+      </header>
+
+      <div class="grille-projets">
+        
+        <article class="carte-projet">
+          <span class="etiquette">En construction</span>
+          <h3>Conférences et rencontres 2027</h3>
+          <p><strong>Porté par Cœur & Conscience.</strong><br>Une programmation d'environ une conférence par trimestre. Au programme : la danse avec la compagnie Mey-Lynn.D, l'engagement humanitaire avec Une Étoile pour le Sénégal, et des sujets sociétaux (éducation, environnement).</p>
+        </article>
+
+        <article class="carte-projet">
+          <span class="etiquette">Événement envisagé</span>
+          <h3>Engagement humanitaire</h3>
+          <p><strong>Partenariat : Une Étoile pour le Sénégal.</strong><br>Le 6 juin 2027, à l'occasion des cinq ans de l'association partenaire, une conférence est envisagée autour de l'engagement humanitaire et de la richesse humaine qu'il procure.</p>
+        </article>
+
+        <article class="carte-projet">
+          <span class="etiquette">Collaboration à préciser</span>
+          <h3>Projet pirogues (Sénégal)</h3>
+          <p><strong>Porté par Une Étoile pour le Sénégal.</strong><br>Soutien au village de Nianing. Cœur & Conscience envisage d'accompagner une initiative d'acquisition de pirogues par la mise en relation et la mobilisation de ressources.</p>
+        </article>
+
+        <article class="carte-projet">
+          <span class="etiquette">À l'étude</span>
+          <h3>Tourisme solidaire et danse</h3>
+          <p><strong>Porté par Hervé.</strong><br>Développer des expériences de tourisme solidaire en Afrique, reposant sur la rencontre, la découverte de la danse traditionnelle et contemporaine, et les échanges interculturels.</p>
+        </article>
+
+        <article class="carte-projet">
+          <span class="etiquette">En développement</span>
+          <h3>Eau & Éducation</h3>
+          <p><strong>Porté par L'Équilibre sur toute la ligne.</strong><br>Un concept pédagogique associant une conférence et un jeu pour sensibiliser à la préservation de l'eau et au discernement. <em>(Activité indépendante d'Angélique Lesage, distincte de l'association).</em></p>
+        </article>
+
+        <article class="carte-projet">
+          <span class="etiquette">En réflexion</span>
+          <h3>Boulangerie et transmission au Togo</h3>
+          <p><strong>Porté par Hervé.</strong><br>Réflexion autour d'un projet de transmission entrepreneuriale et de développement local au Togo.</p>
+        </article>
+
+        <article class="carte-projet">
+          <span class="etiquette">Rôle à définir</span>
+          <h3>CultuRisque du Causse</h3>
+          <p><strong>Porté par L'Oasis du Causse.</strong><br>Renforcer la capacité d'un territoire à coopérer et à agir face aux difficultés (expérimentation autour d'Alvignac et Gramat). Participation de C&C en cours de définition.</p>
+        </article>
+
+         <article class="carte-projet">
+          <span class="etiquette">Participation envisagée</span>
+          <h3>Donner une seconde vie</h3>
+          <p><strong>Porté par L'Oasis du Causse.</strong><br>Cœur & Conscience pourrait intervenir à travers des conférences de sensibilisation sur la consommation et la transition écologique (sous réserve de validation et financement).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CITATION -->
+    <section class="citation" aria-label="Citation">
+      <blockquote>
+        <p>
+          « Si on est dix à faire des petits pas, ça va faire un beau chemin. »
+        </p>
+        <footer class="source-citation">— Extrait du compte rendu de la rencontre du 3 septembre 2026</footer>
+      </blockquote>
+    </section>
+
+    <!-- PARTICIPER -->
+    <section id="participer" class="soutenir">
+      <div class="soutenir-texte">
+        <p class="sur-titre">Rejoindre le mouvement</p>
+        <h2>Chacun peut contribuer à sa manière.</h2>
+        <p>
+          Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez 
+          nous rejoindre selon vos envies, vos compétences et vos disponibilités.
+        </p>
+        
+        <ul class="liste-participation">
+          <li><strong>Devenir membre</strong> pour soutenir l'association et participer aux assemblées.</li>
+          <li><strong>Rejoindre le cercle de réflexion</strong> pour construire les orientations.</li>
+          <li><strong>Proposer un projet</strong> à vocation humaine, sociale ou entrepreneuriale.</li>
+          <li><strong>Contribuer à un projet</strong> en apportant vos compétences ou votre réseau.</li>
+          <li><strong>Devenir partenaire</strong> pour construire des collaborations.</li>
+        </ul>
+      </div>
+      <div class="soutenir-actions">
+        <a class="bouton" href="#contact">Prendre contact</a>
+        <p class="mention-recu">Les modalités d'adhésion et de don sont en cours de définition par le bureau. <br><br>L'association étant en cours de structuration, les promesses de réduction fiscale ne sont pas encore affichées.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact" class="pied">
+    <div class="pied-colonne">
+      <p class="marque">Cœur & Conscience</p>
+      <p>
+        81 rue Lou Coustalou<br>
+        46500 Rocamadour, France
+      </p>
+      <p class="petit-texte">Association loi 1901<br>RNA : W463005430</p>
+    </div>
+    <div class="pied-colonne">
+      <p><strong>Bureau actuel</strong></p>
+      <p>Présidente : Angélique Lesage</p>
+      <p>Secrétaire : Florian Fondernier</p>
+    </div>
+    <div class="pied-colonne">
+      <p><strong>Nous contacter</strong></p>
+      <p>L'adresse e-mail officielle et le numéro de téléphone seront publiés très prochainement.</p>
+      <p class="petit-texte">(En attendant, vous pouvez utiliser l'espace Infomaniak de l'association).</p>
+    </div>
+    <p class="pied-mentions">© 2026 Cœur & Conscience. Tous droits réservés.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
