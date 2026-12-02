@@ -6,7 +6,7 @@
   <title>Cœur & Conscience — Des rencontres qui donnent naissance à des projets</title>
   <meta name="description" content="Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action pour favoriser l'autonomie et le discernement.">
   
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E6A817'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FDF8EC'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C85A17'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,9 +18,7 @@
 
   <header class="entete">
     <a class="marque" href="/" aria-label="Cœur & Conscience, retour à l'accueil">
-      <div class="logo-cadre">
-        <img src="logo.png" alt="Logo Cœur & Conscience" class="logo-entete">
-      </div>
+      <img src="logo.png" alt="Logo Cœur & Conscience" class="logo-entete">
     </a>
 
     <nav aria-label="Navigation principale">
@@ -38,15 +36,6 @@
 
     <!-- HERO -->
     <section class="hero">
-      <!-- Motifs décoratifs en fond -->
-      <div class="motif-fond motif-haut-droite">
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10,100 Q50,20 100,100 T190,100" stroke="var(--cyan)" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <path d="M10,120 Q50,40 100,120 T190,120" stroke="var(--orange)" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <path d="M10,140 Q50,60 100,140 T190,140" stroke="var(--vert)" stroke-width="8" fill="none" stroke-linecap="round"/>
-        </svg>
-      </div>
-
       <div class="hero-texte">
         <p class="sur-titre">Association loi 1901 · Rocamadour</p>
         <h1>Des rencontres qui donnent naissance à des projets.</h1>
@@ -61,13 +50,18 @@
         </p>
       </div>
       <figure class="hero-figure">
-        <div class="illustration-soleil">
-          <!-- Un soleil stylisé inspiré des motifs africains -->
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="100" cy="100" r="50" fill="none" stroke="var(--gold)" stroke-width="4"/>
-            <circle cx="100" cy="100" r="40" fill="var(--gold)"/>
-            <path d="M100 20 L100 40 M100 160 L100 180 M20 100 L40 100 M160 100 L180 100 M43 43 L57 57 M143 143 L157 157 M157 43 L143 57 M57 143 L43 157" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="100" cy="100" r="15" fill="var(--bg-dark)"/>
+        <!-- Illustration : Paysage africain minimaliste -->
+        <div class="illustration-afrique">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soleil -->
+            <circle cx="150" cy="150" r="60" fill="var(--soleil)"/>
+            <!-- Lignes de sol / vagues -->
+            <path d="M0,220 Q75,200 150,220 T300,220" stroke="var(--terracotta)" stroke-width="4" fill="none"/>
+            <path d="M0,240 Q75,220 150,240 T300,240" stroke="var(--cyan)" stroke-width="4" fill="none"/>
+            <path d="M0,260 Q75,240 150,260 T300,260" stroke="var(--vert)" stroke-width="4" fill="none"/>
+            <!-- Baobab stylisé -->
+            <path d="M140,220 L140,180 C140,170 120,165 120,160 C120,155 130,155 140,160 C145,150 155,150 160,160 C170,155 180,155 180,160 C180,165 160,170 160,180 L160,220" fill="none" stroke="var(--eau)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="150" cy="150" r="10" fill="var(--eau)"/>
           </svg>
         </div>
         <figcaption>
@@ -194,8 +188,9 @@
       </div>
     </section>
 
-    <!-- CITATION -->
+    <!-- CITATION AVEC MOTIFS -->
     <section class="citation" aria-label="Citation">
+      <div class="motif-citation"></div>
       <blockquote>
         <p>
           « Si on est dix à faire des petits pas, ça va faire un beau chemin. »
