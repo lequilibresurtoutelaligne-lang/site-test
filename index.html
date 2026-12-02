@@ -1,251 +1,339 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cœur & Conscience — Des rencontres qui donnent naissance à des projets</title>
   <meta name="description" content="Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action pour favoriser l'autonomie et le discernement.">
   
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FDF8EC'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C85A17'/%3E%3C/svg%3E">
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23100F0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E6A817'/%3E%3C/svg%3E">
+  
+  <!-- Polices Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  
+  <!-- Tailwind CSS (via CDN pour simplicité) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nuit: '#100F0D',      /* Fond très sombre chaleureux */
+            carte: '#1A1816',     /* Fond des cartes */
+            or: '#E6A817',        /* Le jaune doré du logo */
+            terre: '#C85A17',     /* L'orange terre cuite */
+            cyan: '#00A8E8',      /* Le bleu vif */
+            sauge: '#5C7C68',     /* Le vert du logo */
+          },
+          fontFamily: {
+            serif: ['Lora', 'serif'],
+            sans: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Texture de fond subtile */
+    body {
+      background-color: #100F0D;
+      background-image: radial-gradient(#2a2a2a 1px, transparent 1px);
+      background-size: 30px 30px;
+      color: #F4F4F4;
+    }
+    /* Animation douce pour les éléments */
+    .fade-in { animation: fadeIn 1s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
 </head>
-<body>
+<body class="font-sans antialiased text-gray-300 overflow-x-hidden selection:bg-or or selection:text-nuit">
 
-  <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-nuit/90 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-4 group">
+        <div class="bg-white rounded-full p-1 w-16 h-16 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+          <img src="logo.png" alt="Logo Cœur & Conscience" class="w-full h-full object-contain rounded-full">
+        </div>
+        <span class="font-serif text-2xl font-semibold text-or hidden sm:block">Cœur & Conscience</span>
+      </a>
 
-  <header class="entete">
-    <a class="marque" href="/" aria-label="Cœur & Conscience, retour à l'accueil">
-      <img src="logo.png" alt="Logo Cœur & Conscience" class="logo-entete">
-    </a>
+      <!-- Navigation Bureau -->
+      <nav class="hidden md:flex gap-8 text-sm font-bold">
+        <a href="#vision" class="hover:text-or transition-colors">Notre vision</a>
+        <a href="#projets" class="hover:text-or transition-colors">Nos projets</a>
+        <a href="#participer" class="hover:text-or transition-colors">Participer</a>
+        <a href="#contact" class="px-6 py-2 border border-or rounded-full text-or hover:bg-or hover:text-nuit transition-all">Contact</a>
+      </nav>
 
-    <nav aria-label="Navigation principale">
-      <button class="menu-bouton" aria-expanded="false" aria-controls="menu">Menu</button>
-      <ul id="menu" class="menu">
-        <li><a href="#vision">Notre vision</a></li>
-        <li><a href="#projets">Nos projets</a></li>
-        <li><a href="#participer">Participer</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+      <!-- Bouton Menu Mobile -->
+      <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-carte border-b border-white/10 px-6 py-4 space-y-4">
+      <a href="#vision" class="block font-bold hover:text-or">Notre vision</a>
+      <a href="#projets" class="block font-bold hover:text-or">Nos projets</a>
+      <a href="#participer" class="block font-bold hover:text-or">Participer</a>
+      <a href="#contact" class="block font-bold hover:text-or">Contact</a>
+    </div>
   </header>
 
-  <main id="contenu">
+  <!-- HERO SECTION -->
+  <section class="relative max-w-7xl mx-auto px-6 py-24 lg:py-32 grid lg:grid-cols-2 gap-16 items-center">
+    <!-- Motifs africains abstraits (SVG) -->
+    <div class="absolute top-10 right-0 opacity-20 pointer-events-none -z-10 w-96 h-96">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20,100 Q50,20 100,100 T180,100" stroke="#00A8E8" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M20,120 Q50,40 100,120 T180,120" stroke="#C85A17" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M20,140 Q50,60 100,140 T180,140" stroke="#5C7C68" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-texte">
-        <p class="sur-titre">Association loi 1901 · Rocamadour</p>
-        <h1>Des rencontres qui donnent naissance à des projets.</h1>
-        <p class="chapeau">
-          Cœur & Conscience est née d'une conviction : chaque être humain possède en lui 
-          des ressources et des compétences qui ne demandent qu'à être reconnues, 
-          développées et partagées.
-        </p>
-        <p class="actions-hero">
-          <a class="bouton bouton-plein" href="#participer">Rejoindre la dynamique</a>
-          <a class="bouton bouton-contour" href="#vision">Découvrir notre raison d'être</a>
-        </p>
-      </div>
-      <figure class="hero-figure">
-        <!-- Illustration : Paysage africain minimaliste -->
-        <div class="illustration-afrique">
-          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-            <!-- Soleil -->
-            <circle cx="150" cy="150" r="60" fill="var(--soleil)"/>
-            <!-- Lignes de sol / vagues -->
-            <path d="M0,220 Q75,200 150,220 T300,220" stroke="var(--terracotta)" stroke-width="4" fill="none"/>
-            <path d="M0,240 Q75,220 150,240 T300,240" stroke="var(--cyan)" stroke-width="4" fill="none"/>
-            <path d="M0,260 Q75,240 150,260 T300,260" stroke="var(--vert)" stroke-width="4" fill="none"/>
-            <!-- Baobab stylisé -->
-            <path d="M140,220 L140,180 C140,170 120,165 120,160 C120,155 130,155 140,160 C145,150 155,150 160,160 C170,155 180,155 180,160 C180,165 160,170 160,180 L160,220" fill="none" stroke="var(--eau)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="150" cy="150" r="10" fill="var(--eau)"/>
-          </svg>
-        </div>
-        <figcaption>
-          <span class="cachet" aria-hidden="true">Cœur<br>&<br>Conscience</span>
-          "Passer d'une manière de vivre fondée sur la peur à une manière d'agir fondée sur l'amour."
-        </figcaption>
-      </figure>
-    </section>
-
-    <!-- 4 DIMENSIONS -->
-    <section class="dimensions">
-      <div class="dimension-item">
-        <h3>Se rencontrer</h3>
-        <p>Créer des espaces de dialogue, de découverte et de coopération.</p>
-      </div>
-      <div class="dimension-item">
-        <h3>Transmettre</h3>
-        <p>Organiser des conférences, des ateliers et des échanges de connaissances.</p>
-      </div>
-      <div class="dimension-item">
-        <h3>Accompagner</h3>
-        <p>Soutenir l'émergence de projets favorisant l'autonomie de leurs porteurs.</p>
-      </div>
-      <div class="dimension-item">
-        <h3>Coopérer</h3>
-        <p>Mettre en relation les personnes et les acteurs locaux pour mutualiser les ressources.</p>
-      </div>
-    </section>
-
-    <!-- VISION / VALEURS -->
-    <section id="vision" class="mission">
-      <div class="mission-texte">
-        <p class="sur-titre">Notre raison d'être</p>
-        <h2>Accompagner sans rendre dépendant.</h2>
-        <p>
-          Nous souhaitons créer les conditions permettant aux personnes de se rencontrer, 
-          de partager leurs connaissances et de devenir actrices de leur propre vie. 
-          Il ne s'agit pas seulement d'aider ou de financer, mais de permettre à ceux 
-          qui portent des projets de développer les moyens de les faire vivre.
-        </p>
-        <p>
-          Une dimension essentielle de Cœur & Conscience est la volonté de réconcilier 
-          ce que l'on sépare souvent : l'humain, l'entrepreneuriat, la spiritualité 
-          et l'action concrète. Cette dimension spirituelle n'est pas une appartenance 
-          religieuse, mais une manière d'être au monde.
-        </p>
-        
-        <div class="valeurs">
-          <h3>Nos valeurs</h3>
-          <ul class="liste-engagements">
-            <li><strong>L'amour et l'unité :</strong> reconnaître la valeur de chaque personne.</li>
-            <li><strong>L'autonomie et la liberté :</strong> encourager chacun à trouver sa propre voie.</li>
-            <li><strong>Le discernement :</strong> développer sa capacité à comprendre et choisir.</li>
-            <li><strong>La coopération :</strong> mettre en commun compétences et ressources.</li>
-            <li><strong>La transmission :</strong> partager les savoirs pour permettre de progresser.</li>
-            <li><strong>L'ouverture :</strong> accueillir la diversité des parcours et des cultures.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJETS -->
-    <section id="projets" class="actions">
-      <header class="actions-entete">
-        <p class="sur-titre">Nos initiatives</p>
-        <h2>Des projets en construction.</h2>
-        <p class="intro-projets">
-          L'association développe une démarche collective reposant sur les rencontres. 
-          Voici les pistes et projets actuellement portés ou soutenus par le collectif. 
-          <em>La plupart de ces initiatives sont en cours de réflexion ou de préparation.</em>
-        </p>
-      </header>
-
-      <div class="grille-projets">
-        
-        <article class="carte-projet">
-          <span class="etiquette">En construction</span>
-          <h3>Conférences et rencontres 2027</h3>
-          <p><strong>Porté par Cœur & Conscience.</strong><br>Une programmation d'environ une conférence par trimestre. Au programme : la danse avec la compagnie Mey-Lynn.D, l'engagement humanitaire avec Une Étoile pour le Sénégal, et des sujets sociétaux.</p>
-        </article>
-
-        <article class="carte-projet">
-          <span class="etiquette">Événement envisagé</span>
-          <h3>Engagement humanitaire</h3>
-          <p><strong>Partenariat : Une Étoile pour le Sénégal.</strong><br>Le 6 juin 2027, à l'occasion des cinq ans de l'association partenaire, une conférence est envisagée autour de l'engagement humanitaire et de la richesse humaine qu'il procure.</p>
-        </article>
-
-        <article class="carte-projet">
-          <span class="etiquette">Collaboration à préciser</span>
-          <h3>Projet pirogues (Sénégal)</h3>
-          <p><strong>Porté par Une Étoile pour le Sénégal.</strong><br>Soutien au village de Nianing. Cœur & Conscience envisage d'accompagner une initiative d'acquisition de pirogues par la mise en relation et la mobilisation de ressources.</p>
-        </article>
-
-        <article class="carte-projet">
-          <span class="etiquette">À l'étude</span>
-          <h3>Tourisme solidaire et danse</h3>
-          <p><strong>Porté par Hervé.</strong><br>Développer des expériences de tourisme solidaire en Afrique, reposant sur la rencontre, la découverte de la danse traditionnelle et contemporaine, et les échanges interculturels.</p>
-        </article>
-
-        <article class="carte-projet">
-          <span class="etiquette">En développement</span>
-          <h3>Eau & Éducation</h3>
-          <p><strong>Porté par L'Équilibre sur toute la ligne.</strong><br>Un concept pédagogique associant une conférence et un jeu pour sensibiliser à la préservation de l'eau et au discernement. <em>(Activité indépendante distincte de l'association).</em></p>
-        </article>
-
-        <article class="carte-projet">
-          <span class="etiquette">En réflexion</span>
-          <h3>Boulangerie et transmission au Togo</h3>
-          <p><strong>Porté par Hervé.</strong><br>Réflexion autour d'un projet de transmission entrepreneuriale et de développement local au Togo.</p>
-        </article>
-
-        <article class="carte-projet">
-          <span class="etiquette">Rôle à définir</span>
-          <h3>CultuRisque du Causse</h3>
-          <p><strong>Porté par L'Oasis du Causse.</strong><br>Renforcer la capacité d'un territoire à coopérer et à agir face aux difficultés (expérimentation autour d'Alvignac et Gramat).</p>
-        </article>
-
-         <article class="carte-projet">
-          <span class="etiquette">Participation envisagée</span>
-          <h3>Donner une seconde vie</h3>
-          <p><strong>Porté par L'Oasis du Causse.</strong><br>Cœur & Conscience pourrait intervenir à travers des conférences de sensibilisation sur la consommation et la transition écologique.</p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- CITATION AVEC MOTIFS -->
-    <section class="citation" aria-label="Citation">
-      <div class="motif-citation"></div>
-      <blockquote>
-        <p>
-          « Si on est dix à faire des petits pas, ça va faire un beau chemin. »
-        </p>
-        <footer class="source-citation">— Extrait du compte rendu de la rencontre du 3 septembre 2026</footer>
-      </blockquote>
-    </section>
-
-    <!-- PARTICIPER -->
-    <section id="participer" class="soutenir">
-      <div class="soutenir-texte">
-        <p class="sur-titre">Rejoindre le mouvement</p>
-        <h2>Chacun peut contribuer à sa manière.</h2>
-        <p>
-          Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez 
-          nous rejoindre selon vos envies, vos compétences et vos disponibilités.
-        </p>
-        
-        <ul class="liste-participation">
-          <li><strong>Devenir membre</strong> pour soutenir l'association et participer aux assemblées.</li>
-          <li><strong>Rejoindre le cercle de réflexion</strong> pour construire les orientations.</li>
-          <li><strong>Proposer un projet</strong> à vocation humaine, sociale ou entrepreneuriale.</li>
-          <li><strong>Contribuer à un projet</strong> en apportant vos compétences ou votre réseau.</li>
-          <li><strong>Devenir partenaire</strong> pour construire des collaborations.</li>
-        </ul>
-      </div>
-      <div class="soutenir-actions">
-        <a class="bouton bouton-plein" href="#contact">Prendre contact</a>
-        <p class="mention-recu">Les modalités d'adhésion et de don sont en cours de définition par le bureau. <br><br>Les promesses de réduction fiscale ne sont pas encore affichées.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer id="contact" class="pied">
-    <div class="pied-colonne">
-      <p class="marque">Cœur & Conscience</p>
-      <p>
-        81 rue Lou Coustalou<br>
-        46500 Rocamadour, France
+    <div class="fade-in">
+      <p class="text-or font-bold tracking-widest uppercase text-sm mb-6 flex items-center gap-2">
+        <span class="w-8 h-px bg-or"></span> Association loi 1901 · Rocamadour
       </p>
-      <p class="petit-texte">Association loi 1901<br>RNA : W463005430</p>
+      <h1 class="font-serif text-5xl lg:text-7xl font-bold text-white leading-tight mb-8">
+        Des rencontres qui donnent <span class="text-or">naissance</span> à des projets.
+      </h1>
+      <p class="text-lg text-gray-400 mb-10 max-w-lg leading-relaxed">
+        Cœur & Conscience est née d'une conviction : chaque être humain possède en lui des ressources et des compétences qui ne demandent qu'à être reconnues, développées et partagées.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#participer" class="bg-gradient-to-r from-or to-terre text-nuit font-extrabold px-8 py-4 rounded-full shadow-[0_0_20px_rgba(230,168,23,0.4)] hover:shadow-[0_0_30px_rgba(230,168,23,0.6)] transition-all transform hover:-translate-y-1">
+          Rejoindre la dynamique
+        </a>
+        <a href="#vision" class="px-8 py-4 rounded-full border border-gray-600 font-bold text-white hover:border-or hover:text-or transition-all">
+          Découvrir notre raison d'être
+        </a>
+      </div>
     </div>
-    <div class="pied-colonne">
-      <p><strong>Bureau actuel</strong></p>
-      <p>Présidente : Angélique Lesage</p>
-      <p>Secrétaire : Florian Fondernier</p>
+
+    <!-- Illustration (Le Baobab/Soleil minimaliste) -->
+    <div class="relative flex justify-center items-center fade-in" style="animation-delay: 0.2s;">
+      <div class="absolute inset-0 bg-gradient-to-tr from-terre/20 to-or/20 rounded-full blur-3xl -z-10"></div>
+      
+      <!-- Cadre façon tissu africain -->
+      <div class="border-4 border-dashed border-or/30 p-6 rounded-[3rem]">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-sm">
+          <!-- Soleil -->
+          <circle cx="150" cy="150" r="70" fill="#E6A817"/>
+          <circle cx="150" cy="150" r="90" fill="none" stroke="#E6A817" stroke-width="2" stroke-dasharray="10 10"/>
+          <!-- Lignes de sol -->
+          <path d="M0,220 Q75,200 150,220 T300,220" stroke="#C85A17" stroke-width="6" fill="none"/>
+          <path d="M0,240 Q75,220 150,240 T300,240" stroke="#00A8E8" stroke-width="6" fill="none"/>
+          <path d="M0,260 Q75,240 150,260 T300,260" stroke="#5C7C68" stroke-width="6" fill="none"/>
+          <!-- Baobab -->
+          <path d="M140,220 L140,170 C140,160 120,155 120,150 C120,145 130,145 140,150 C145,140 155,140 160,150 C170,145 180,145 180,150 C180,155 160,160 160,170 L160,220" fill="none" stroke="#100F0D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="absolute -top-6 -right-6 bg-nuit border-2 border-cyan text-cyan font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-full transform rotate-12">
+        Cœur & Conscience
+      </div>
     </div>
-    <div class="pied-colonne">
-      <p><strong>Nous contacter</strong></p>
-      <p>L'adresse e-mail officielle et le numéro de téléphone seront publiés très prochainement.</p>
+  </section>
+
+  <!-- 4 DIMENSIONS -->
+  <section class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="bg-carte p-6 rounded-2xl border-l-4 border-cyan hover:-translate-y-2 transition-transform">
+        <h3 class="text-white font-bold text-xl mb-2">Se rencontrer</h3>
+        <p class="text-sm text-gray-400">Créer des espaces de dialogue, de découverte et de coopération.</p>
+      </div>
+      <div class="bg-carte p-6 rounded-2xl border-l-4 border-terre hover:-translate-y-2 transition-transform">
+        <h3 class="text-white font-bold text-xl mb-2">Transmettre</h3>
+        <p class="text-sm text-gray-400">Organiser des conférences, des ateliers et des échanges de connaissances.</p>
+      </div>
+      <div class="bg-carte p-6 rounded-2xl border-l-4 border-sauge hover:-translate-y-2 transition-transform">
+        <h3 class="text-white font-bold text-xl mb-2">Accompagner</h3>
+        <p class="text-sm text-gray-400">Soutenir l'émergence de projets favorisant l'autonomie de leurs porteurs.</p>
+      </div>
+      <div class="bg-carte p-6 rounded-2xl border-l-4 border-or hover:-translate-y-2 transition-transform">
+        <h3 class="text-white font-bold text-xl mb-2">Coopérer</h3>
+        <p class="text-sm text-gray-400">Mettre en relation les personnes et les acteurs locaux pour mutualiser les ressources.</p>
+      </div>
     </div>
-    <p class="pied-mentions">© 2026 Cœur & Conscience. Tous droits réservés.</p>
+  </section>
+
+  <!-- VISION / VALEURS -->
+  <section id="vision" class="max-w-4xl mx-auto px-6 py-24 text-center">
+    <p class="text-or font-bold tracking-widest uppercase text-sm mb-4">Notre raison d'être</p>
+    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-8">Accompagner sans rendre dépendant.</h2>
+    <p class="text-lg text-gray-400 mb-6 leading-relaxed">
+      Nous souhaitons créer les conditions permettant aux personnes de se rencontrer, de partager leurs connaissances et de devenir actrices de leur propre vie. Il ne s'agit pas seulement d'aider ou de financer, mais de permettre à ceux qui portent des projets de développer les moyens de les faire vivre.
+    </p>
+    <p class="text-lg text-gray-400 mb-12 leading-relaxed">
+      Une dimension essentielle de Cœur & Conscience est la volonté de réconcilier ce que l'on sépare souvent : l'humain, l'entrepreneuriat, la spiritualité et l'action concrète. Cette dimension spirituelle n'est pas une appartenance religieuse, mais une manière d'être au monde.
+    </p>
+
+    <div class="bg-carte border border-white/5 p-8 rounded-3xl text-left">
+      <h3 class="font-serif text-2xl font-bold text-or mb-6 text-center">Nos valeurs</h3>
+      <ul class="grid sm:grid-cols-2 gap-4 text-sm">
+        <li class="flex gap-3 items-start"><span class="text-cyan mt-1">◆</span> <span><strong class="text-white">L'amour et l'unité :</strong> reconnaître la valeur de chaque personne.</span></li>
+        <li class="flex gap-3 items-start"><span class="text-terre mt-1">◆</span> <span><strong class="text-white">L'autonomie et la liberté :</strong> encourager chacun à trouver sa propre voie.</span></li>
+        <li class="flex gap-3 items-start"><span class="text-sauge mt-1">◆</span> <span><strong class="text-white">Le discernement :</strong> développer sa capacité à comprendre et choisir.</span></li>
+        <li class="flex gap-3 items-start"><span class="text-or mt-1">◆</span> <span><strong class="text-white">La coopération :</strong> mettre en commun compétences et ressources.</span></li>
+        <li class="flex gap-3 items-start"><span class="text-cyan mt-1">◆</span> <span><strong class="text-white">La transmission :</strong> partager les savoirs pour permettre de progresser.</span></li>
+        <li class="flex gap-3 items-start"><span class="text-terre mt-1">◆</span> <span><strong class="text-white">L'ouverture :</strong> accueillir la diversité des parcours et des cultures.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets" class="max-w-7xl mx-auto px-6 py-24 border-t border-white/5">
+    <div class="max-w-2xl mb-16">
+      <p class="text-or font-bold tracking-widest uppercase text-sm mb-4">Nos initiatives</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6">Des projets en construction.</h2>
+      <p class="text-lg text-gray-400">
+        L'association développe une démarche collective reposant sur les rencontres. Voici les pistes et projets actuellement portés ou soutenus par le collectif. 
+        <em class="text-sm block mt-2 text-gray-500">La plupart de ces initiatives sont en cours de réflexion ou de préparation.</em>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Carte Projet 1 -->
+      <article class="bg-carte p-8 rounded-3xl border border-white/5 relative overflow-hidden group hover:border-or/50 transition-colors">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-or to-terre"></div>
+        <span class="inline-block bg-or/10 text-or text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6 border border-or/20">En construction</span>
+        <h3 class="font-serif text-2xl font-bold text-white mb-3">Conférences et rencontres 2027</h3>
+        <p class="text-sm text-gray-400 mb-6"><strong class="text-gray-200">Porté par Cœur & Conscience.</strong><br>Une programmation d'environ une conférence par trimestre. Au programme : la danse avec la compagnie Mey-Lynn.D, l'engagement humanitaire avec Une Étoile pour le Sénégal, et des sujets sociétaux.</p>
+      </article>
+
+      <!-- Carte Projet 2 -->
+      <article class="bg-carte p-8 rounded-3xl border border-white/5 relative overflow-hidden group hover:border-cyan/50 transition-colors">
+        <div class="absolute top-0 left-0 w-full h-1 bg-cyan"></div>
+        <span class="inline-block bg-cyan/10 text-cyan text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6 border border-cyan/20">Événement envisagé</span>
+        <h3 class="font-serif text-2xl font-bold text-white mb-3">Engagement humanitaire</h3>
+        <p class="text-sm text-gray-400 mb-6"><strong class="text-gray-200">Partenariat : Une Étoile pour le Sénégal.</strong><br>Le 6 juin 2027, à l'occasion des cinq ans de l'association partenaire, une conférence est envisagée autour de l'engagement humanitaire et de la richesse humaine qu'il procure.</p>
+      </article>
+
+      <!-- Carte Projet 3 -->
+      <article class="bg-carte p-8 rounded-3xl border border-white/5 relative overflow-hidden group hover:border-sauge/50 transition-colors">
+        <div class="absolute top-0 left-0 w-full h-1 bg-sauge"></div>
+        <span class="inline-block bg-sauge/10 text-sauge text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6 border border-sauge/20">Collaboration à préciser</span>
+        <h3 class="font-serif text-2xl font-bold text-white mb-3">Projet pirogues (Sénégal)</h3>
+        <p class="text-sm text-gray-400 mb-6"><strong class="text-gray-200">Porté par Une Étoile pour le Sénégal.</strong><br>Soutien au village de Nianing. Cœur & Conscience envisage d'accompagner une initiative d'acquisition de pirogues par la mise en relation et la mobilisation de ressources.</p>
+      </article>
+
+      <!-- Carte Projet 4 -->
+      <article class="bg-carte p-8 rounded-3xl border border-white/5 relative overflow-hidden group hover:border-or/50 transition-colors">
+        <div class="absolute top-0 left-0 w-full h-1 bg-or"></div>
+        <span class="inline-block bg-or/10 text-or text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6 border border-or/20">À l'étude</span>
+        <h3 class="font-serif text-2xl font-bold text-white mb-3">Tourisme solidaire et danse</h3>
+        <p class="text-sm text-gray-400 mb-6"><strong class="text-gray-200">Porté par Hervé.</strong><br>Développer des expériences de tourisme solidaire en Afrique, reposant sur la rencontre, la découverte de la danse traditionnelle et contemporaine, et les échanges interculturels.</p>
+      </article>
+
+      <!-- Carte Projet 5 -->
+      <article class="bg-carte p-8 rounded-3xl border border-white/5 relative overflow-hidden group hover:border-terre/50 transition-colors">
+        <div class="absolute top-0 left-0 w-full h-1 bg-terre"></div>
+        <span class="inline-block bg-terre/10 text-terre text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6 border border-terre/20">En développement</span>
+        <h3 class="font-serif text-2xl font-bold text-white mb-3">Eau & Éducation</h3>
+        <p class="text-sm text-gray-400 mb-6"><strong class="text-gray-200">Porté par L'Équilibre sur toute la ligne.</strong><br>Un concept pédagogique associant une conférence et un jeu pour sensibiliser à la préservation de l'eau et au discernement. <em>(Activité indépendante distincte de l'association).</em></p>
+      </article>
+
+      <!-- Carte Projet 6 -->
+      <article class="bg-carte p-8 rounded-3xl border border-white/5 relative overflow-hidden group hover:border-cyan/50 transition-colors">
+        <div class="absolute top-0 left-0 w-full h-1 bg-cyan"></div>
+        <span class="inline-block bg-cyan/10 text-cyan text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6 border border-cyan/20">En réflexion</span>
+        <h3 class="font-serif text-2xl font-bold text-white mb-3">Boulangerie et transmission au Togo</h3>
+        <p class="text-sm text-gray-400 mb-6"><strong class="text-gray-200">Porté par Hervé.</strong><br>Réflexion autour d'un projet de transmission entrepreneuriale et de développement local au Togo.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CITATION -->
+  <section class="bg-gradient-to-br from-[#13110F] to-[#1A1816] py-24 relative overflow-hidden border-y border-white/5">
+    <!-- Motif Bogolan / Wax en fond -->
+    <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23E6A817%22 fill-opacity=%221%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <svg class="w-12 h-12 mx-auto text-or mb-8 opacity-50" fill="currentColor" viewBox="0 0 32 32"><path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z"/></svg>
+      <blockquote class="font-serif text-3xl md:text-5xl italic text-white leading-tight mb-8">
+        « Si on est dix à faire des petits pas, ça va faire un beau chemin. »
+      </blockquote>
+      <p class="text-or font-bold tracking-widest uppercase text-sm">— Extrait du compte rendu du 3 septembre 2026</p>
+    </div>
+  </section>
+
+  <!-- PARTICIPER -->
+  <section id="participer" class="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16">
+    <div>
+      <p class="text-or font-bold tracking-widest uppercase text-sm mb-4">Rejoindre le mouvement</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-8">Chacun peut contribuer à sa manière.</h2>
+      <p class="text-lg text-gray-400 mb-8 leading-relaxed">
+        Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez nous rejoindre selon vos envies, vos compétences et vos disponibilités.
+      </p>
+      
+      <ul class="space-y-4">
+        <li class="flex items-center gap-3 text-gray-300"><span class="text-or">✦</span> <strong>Devenir membre</strong> pour soutenir l'association et participer aux assemblées.</li>
+        <li class="flex items-center gap-3 text-gray-300"><span class="text-cyan">✦</span> <strong>Rejoindre le cercle de réflexion</strong> pour construire les orientations.</li>
+        <li class="flex items-center gap-3 text-gray-300"><span class="text-sauge">✦</span> <strong>Proposer un projet</strong> à vocation humaine, sociale ou entrepreneuriale.</li>
+        <li class="flex items-center gap-3 text-gray-300"><span class="text-terre">✦</span> <strong>Contribuer à un projet</strong> en apportant vos compétences ou votre réseau.</li>
+        <li class="flex items-center gap-3 text-gray-300"><span class="text-or">✦</span> <strong>Devenir partenaire</strong> pour construire des collaborations.</li>
+      </ul>
+    </div>
+
+    <div class="bg-carte p-10 rounded-3xl border border-white/5 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-or/10 rounded-full blur-2xl"></div>
+      <h3 class="font-serif text-2xl font-bold text-white mb-4">Prêt à nous rejoindre ?</h3>
+      <p class="text-gray-400 mb-8 text-sm">Les modalités d'adhésion et de don sont en cours de définition par le bureau. Les promesses de réduction fiscale ne sont pas encore affichées.</p>
+      
+      <a href="mailto:contact@coeur-et-conscience.org" class="block w-full text-center bg-gradient-to-r from-or to-terre text-nuit font-extrabold px-8 py-4 rounded-full shadow-[0_0_20px_rgba(230,168,23,0.3)] hover:shadow-[0_0_30px_rgba(230,168,23,0.5)] transition-all">
+        Prendre contact
+      </a>
+      <p class="text-xs text-gray-500 text-center mt-4">L'adresse e-mail officielle sera publiée prochainement.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-[#0A0908] border-t border-white/5 py-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="bg-white rounded-full p-1 w-12 h-12 flex items-center justify-center">
+            <img src="logo.png" alt="Logo" class="w-full h-full object-contain rounded-full">
+          </div>
+          <span class="font-serif text-xl font-bold text-white">Cœur & Conscience</span>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+          81 rue Lou Coustalou<br>
+          46500 Rocamadour, France
+        </p>
+        <p class="text-xs text-gray-500">Association loi 1901<br>RNA : W463005430</p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold mb-4">Bureau actuel</h4>
+        <p class="text-sm text-gray-400 mb-2">Présidente : Angélique Lesage</p>
+        <p class="text-sm text-gray-400">Secrétaire : Florian Fondernier</p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold mb-4">Nous contacter</h4>
+        <p class="text-sm text-gray-400 mb-4">L'adresse e-mail officielle et le numéro de téléphone seront publiés très prochainement.</p>
+        <p class="text-xs text-gray-500">(En attendant, vous pouvez utiliser l'espace Infomaniak de l'association).</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 text-center text-xs text-gray-600">
+      © 2026 Cœur & Conscience. Tous droits réservés.
+    </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <!-- Script pour le menu mobile -->
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
 </body>
 </html>
