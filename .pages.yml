@@ -1,0 +1,32 @@
+media: media
+
+content:
+  - name: accueil
+    label: Page d'accueil
+    type: file
+    path: index.html
+    fields:
+      - name: title
+        label: Titre de la page (balise title)
+        type: string
+      - name: description
+        label: Description pour les moteurs de recherche
+        type: text
+      - name: hero_titre
+        label: Titre principal (Hero)
+        type: string
+      - name: hero_texte
+        label: Texte d'introduction (Hero)
+        type: rich-text
+
+  - name: projets
+    label: Projets
+    type: collection
+    path: index.html
+    fields:
+      - name: titre
+        label: Titre du projet
+        type: string
+      - name: description
+        label: Description
+        type: rich-text
