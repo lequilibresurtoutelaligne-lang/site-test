@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cœur & Conscience — Des rencontres qui donnent naissance à des projets</title>
-  <meta name="description" content="Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action pour favoriser l'autonomie et le discernement.">
+  
+  <!-- ID ajouté ici pour Pages CMS -->
+  <title id="titre-page">Cœur & Conscience — Des rencontres qui donnent naissance à des projets</title>
+  <meta name="description" id="meta-description" content="Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action pour favoriser l'autonomie et le discernement.">
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23100F0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E6A817'/%3E%3C/svg%3E">
@@ -14,19 +16,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Tailwind CSS (via CDN pour simplicité) -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            nuit: '#100F0D',      /* Fond très sombre chaleureux */
-            carte: '#1A1816',     /* Fond des cartes */
-            or: '#E6A817',        /* Le jaune doré du logo */
-            terre: '#C85A17',     /* L'orange terre cuite */
-            cyan: '#00A8E8',      /* Le bleu vif */
-            sauge: '#5C7C68',     /* Le vert du logo */
+            nuit: '#100F0D',
+            carte: '#1A1816',
+            or: '#E6A817',
+            terre: '#C85A17',
+            cyan: '#00A8E8',
+            sauge: '#5C7C68',
           },
           fontFamily: {
             serif: ['Lora', 'serif'],
@@ -38,19 +40,17 @@
   </script>
 
   <style>
-    /* Texture de fond subtile */
     body {
       background-color: #100F0D;
       background-image: radial-gradient(#2a2a2a 1px, transparent 1px);
       background-size: 30px 30px;
       color: #F4F4F4;
     }
-    /* Animation douce pour les éléments */
     .fade-in { animation: fadeIn 1s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body class="font-sans antialiased text-gray-300 overflow-x-hidden selection:bg-or or selection:text-nuit">
+<body class="font-sans antialiased text-gray-300 overflow-x-hidden selection:bg-or selection:text-nuit">
 
   <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-nuit/90 backdrop-blur-md border-b border-white/5">
@@ -99,12 +99,17 @@
       <p class="text-or font-bold tracking-widest uppercase text-sm mb-6 flex items-center gap-2">
         <span class="w-8 h-px bg-or"></span> Association loi 1901 · Rocamadour
       </p>
-      <h1 class="font-serif text-5xl lg:text-7xl font-bold text-white leading-tight mb-8">
+      
+      <!-- ID ajouté sur le titre pour Pages CMS -->
+      <h1 id="hero-titre" class="font-serif text-5xl lg:text-7xl font-bold text-white leading-tight mb-8">
         Des rencontres qui donnent <span class="text-or">naissance</span> à des projets.
       </h1>
-      <p class="text-lg text-gray-400 mb-10 max-w-lg leading-relaxed">
+      
+      <!-- ID ajouté sur le texte pour Pages CMS -->
+      <p id="hero-texte" class="text-lg text-gray-400 mb-10 max-w-lg leading-relaxed">
         Cœur & Conscience est née d'une conviction : chaque être humain possède en lui des ressources et des compétences qui ne demandent qu'à être reconnues, développées et partagées.
       </p>
+      
       <div class="flex flex-wrap gap-4">
         <a href="#participer" class="bg-gradient-to-r from-or to-terre text-nuit font-extrabold px-8 py-4 rounded-full shadow-[0_0_20px_rgba(230,168,23,0.4)] hover:shadow-[0_0_30px_rgba(230,168,23,0.6)] transition-all transform hover:-translate-y-1">
           Rejoindre la dynamique
@@ -327,13 +332,40 @@
     </div>
   </footer>
 
-  <!-- Script pour le menu mobile -->
+  <!-- SCRIPTS -->
   <script>
+    // 1. Script pour le menu mobile
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
-    btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-    });
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+    }
+
+    // 2. Script pour Pages CMS : récupère les textes depuis content.json
+    fetch('content.json')
+      .then(response => response.json())
+      .then(data => {
+        // Met à jour le titre de l'onglet
+        document.getElementById('titre-page').textContent = data.titre_site;
+        
+        // Met à jour la description pour Google
+        document.getElementById('meta-description').setAttribute('content', data.description_site);
+        
+        // Met à jour le grand titre (en gardant le mot "naissance" en couleur)
+        const heroTitre = document.getElementById('hero-titre');
+        if (heroTitre) {
+          heroTitre.innerHTML = data.hero_titre.replace('naissance', '<span class="text-or">naissance</span>');
+        }
+        
+        // Met à jour le paragraphe d'introduction
+        const heroTexte = document.getElementById('hero-texte');
+        if (heroTexte) {
+          heroTexte.textContent = data.hero_texte;
+        }
+      })
+      .catch(error => console.log('Erreur de chargement du contenu (normal si vous testez en local) :', error));
   </script>
 </body>
 </html>
