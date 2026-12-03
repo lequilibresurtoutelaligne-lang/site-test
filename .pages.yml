@@ -2,31 +2,19 @@ media: media
 
 content:
   - name: accueil
-    label: Page d'accueil
+    label: Textes de la page d'accueil
     type: file
-    path: index.html
+    path: content.json
     fields:
-      - name: title
-        label: Titre de la page (balise title)
+      - name: titre_site
+        label: Titre de l'onglet du navigateur
         type: string
-      - name: description
-        label: Description pour les moteurs de recherche
+      - name: description_site
+        label: Description pour Google
         type: text
       - name: hero_titre
-        label: Titre principal (Hero)
+        label: Grand titre d'accueil
         type: string
       - name: hero_texte
-        label: Texte d'introduction (Hero)
-        type: rich-text
-
-  - name: projets
-    label: Projets
-    type: collection
-    path: index.html
-    fields:
-      - name: titre
-        label: Titre du projet
-        type: string
-      - name: description
-        label: Description
+        label: Texte d'introduction
         type: rich-text
