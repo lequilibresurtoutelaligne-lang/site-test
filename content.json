@@ -1,6 +1,73 @@
 {
   "titre_site": "Cœur & Conscience — Des rencontres qui donnent naissance à des projets",
-  "description_site": "Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action pour favoriser l'autonomie et le discernement.",
+  "description_site": "Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action.",
+  
   "hero_titre": "Des rencontres qui donnent naissance à des projets.",
-  "hero_texte": "Cœur & Conscience est née d'une conviction : chaque être humain possède en lui des ressources et des compétences qui ne demandent qu'à être reconnues, développées et partagées."
+  "hero_texte": "Cœur & Conscience est née d'une conviction : chaque être humain possède en lui des ressources et des compétences qui ne demandent qu'à être reconnues, développées et partagées.",
+  "hero_image": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=1000&auto=format&fit=crop",
+  
+  "dimensions": [
+    { "titre": "Se rencontrer", "texte": "Créer des espaces de dialogue, de découverte et de coopération." },
+    { "titre": "Transmettre", "texte": "Organiser des conférences, des ateliers et des échanges de connaissances." },
+    { "titre": "Accompagner", "texte": "Soutenir l'émergence de projets favorisant l'autonomie de leurs porteurs." },
+    { "titre": "Coopérer", "texte": "Mettre en relation les personnes et les acteurs locaux pour mutualiser les ressources." }
+  ],
+
+  "vision_titre": "Accompagner sans rendre dépendant.",
+  "vision_texte_1": "Nous souhaitons créer les conditions permettant aux personnes de se rencontrer, de partager leurs connaissances et de devenir actrices de leur propre vie. Il ne s'agit pas seulement d'aider ou de financer, mais de permettre à ceux qui portent des projets de développer les moyens de les faire vivre.",
+  "vision_texte_2": "Une dimension essentielle de Cœur & Conscience est la volonté de réconcilier ce que l'on sépare souvent : l'humain, l'entrepreneuriat, la spiritualité et l'action concrète.",
+  
+  "valeurs": [
+    { "titre": "L'amour et l'unité", "texte": "reconnaître la valeur de chaque personne." },
+    { "titre": "L'autonomie et la liberté", "texte": "encourager chacun à trouver sa propre voie." },
+    { "titre": "Le discernement", "texte": "développer sa capacité à comprendre et choisir." },
+    { "titre": "La coopération", "texte": "mettre en commun compétences et ressources." },
+    { "titre": "La transmission", "texte": "partager les savoirs pour permettre de progresser." },
+    { "titre": "L'ouverture", "texte": "accueillir la diversité des parcours et des cultures." }
+  ],
+
+  "projets": [
+    {
+      "etiquette": "En construction",
+      "titre": "Conférences et rencontres 2027",
+      "porteur": "Porté par Cœur & Conscience.",
+      "description": "Une programmation d'environ une conférence par trimestre. Au programme : la danse avec la compagnie Mey-Lynn.D, l'engagement humanitaire avec Une Étoile pour le Sénégal.",
+      "image": "https://images.unsplash.com/photo-1544531585-9847b68c8c86?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "etiquette": "Événement envisagé",
+      "titre": "Engagement humanitaire",
+      "porteur": "Partenariat : Une Étoile pour le Sénégal.",
+      "description": "Le 6 juin 2027, à l'occasion des cinq ans de l'association partenaire, une conférence est envisagée autour de l'engagement humanitaire.",
+      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "etiquette": "Collaboration",
+      "titre": "Projet pirogues (Sénégal)",
+      "porteur": "Porté par Une Étoile pour le Sénégal.",
+      "description": "Soutien au village de Nianing. Cœur & Conscience envisage d'accompagner une initiative d'acquisition de pirogues.",
+      "image": "https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "etiquette": "À l'étude",
+      "titre": "Tourisme solidaire et danse",
+      "porteur": "Porté par Hervé.",
+      "description": "Développer des expériences de tourisme solidaire en Afrique, reposant sur la rencontre et la découverte de la danse.",
+      "image": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "etiquette": "En développement",
+      "titre": "Eau & Éducation",
+      "porteur": "Porté par L'Équilibre sur toute la ligne.",
+      "description": "Un concept pédagogique associant une conférence et un jeu pour sensibiliser à la préservation de l'eau.",
+      "image": "https://images.unsplash.com/photo-1538300342682-cf57afb97285?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "etiquette": "En réflexion",
+      "titre": "Boulangerie et transmission",
+      "porteur": "Porté par Hervé.",
+      "description": "Réflexion autour d'un projet de transmission entrepreneuriale et de développement local au Togo.",
+      "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop"
+    }
+  ]
 }
