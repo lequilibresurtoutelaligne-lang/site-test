@@ -2,19 +2,76 @@ media: media
 
 content:
   - name: accueil
-    label: Textes de la page d'accueil
+    label: Textes généraux
     type: file
     path: content.json
     fields:
       - name: titre_site
-        label: Titre de l'onglet du navigateur
+        label: Titre de l'onglet
         type: string
       - name: description_site
-        label: Description pour Google
+        label: Description Google
         type: text
       - name: hero_titre
-        label: Grand titre d'accueil
+        label: Grand titre (Accueil)
         type: string
       - name: hero_texte
-        label: Texte d'introduction
+        label: Texte d'introduction (Accueil)
         type: rich-text
+      - name: hero_image
+        label: Image principale (Hero)
+        type: image
+      - name: vision_titre
+        label: Titre de la Vision
+        type: string
+      - name: vision_texte_1
+        label: Paragraphe 1 de la Vision
+        type: rich-text
+      - name: vision_texte_2
+        label: Paragraphe 2 de la Vision
+        type: rich-text
+
+  - name: dimensions
+    label: Les 4 dimensions
+    type: list
+    path: content.json
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: texte
+        label: Description courte
+        type: text
+
+  - name: valeurs
+    label: Nos valeurs
+    type: list
+    path: content.json
+    fields:
+      - name: titre
+        label: Nom de la valeur
+        type: string
+      - name: texte
+        label: Explication
+        type: text
+
+  - name: projets
+    label: Les projets
+    type: list
+    path: content.json
+    fields:
+      - name: titre
+        label: Titre du projet
+        type: string
+      - name: etiquette
+        label: Statut (ex: En construction)
+        type: string
+      - name: porteur
+        label: Porteur / Partenaire
+        type: string
+      - name: description
+        label: Description du projet
+        type: rich-text
+      - name: image
+        label: Photo du projet
+        type: image
