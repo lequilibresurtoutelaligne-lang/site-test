@@ -7,10 +7,8 @@
   <title id="titre-page">Cœur & Conscience</title>
   <meta name="description" id="meta-description" content="">
   
-  <!-- Favicon (Teal sur Marron) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232D1B15'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230F766E'/%3E%3C/svg%3E">
   
-  <!-- 2 Typographies uniquement -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -21,17 +19,18 @@
       theme: {
         extend: {
           colors: {
-            sable: '#F9F6F0',      /* Couleur 1 : Fond */
-            marron: '#2D1B15',     /* Couleur 2 : Texte & Bordures */
-            teal: '#0F766E',       /* Couleur 3 : Accent (Bleu-vert) */
+            sable: '#F9F6F0',
+            marron: '#2D1B15',
+            teal: '#0F766E',
           },
           fontFamily: {
-            serif: ['Playfair Display', 'serif'], /* Typo 1 */
-            sans: ['Outfit', 'sans-serif'],       /* Typo 2 */
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Outfit', 'sans-serif'],
           },
           boxShadow: {
             'brutal': '6px 6px 0px 0px #2D1B15',
             'brutal-hover': '2px 2px 0px 0px #2D1B15',
+            'glass': '0 8px 32px 0 rgba(45, 27, 21, 0.1)',
           }
         }
       }
@@ -39,7 +38,6 @@
   </script>
 
   <style>
-    /* Texture de fond très légère pour le côté chaleureux */
     body {
       background-color: #F9F6F0;
       background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
@@ -55,18 +53,17 @@
 </head>
 <body class="antialiased overflow-x-hidden selection:bg-teal selection:text-white font-sans">
 
-  <!-- HEADER -->
-  <header class="fixed w-full top-0 z-50 bg-sable/95 backdrop-blur-md border-b-2 border-marron">
-    <div class="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-5 group">
-        <!-- Logo bien visible -->
-        <div class="bg-white p-1 rounded-full border-2 border-marron shadow-brutal group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all duration-300">
-          <img src="logo.png" alt="Logo" class="w-20 h-20 object-contain rounded-full">
+  <!-- HEADER (Transparent avec effet verre) -->
+  <header class="fixed w-full top-0 z-50 bg-sable/70 backdrop-blur-xl border-b border-marron/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-4 group">
+        <div class="bg-white/80 p-1 rounded-full border border-marron/20 shadow-sm group-hover:scale-105 transition-transform duration-300">
+          <img src="logo.png" alt="Logo" class="w-16 h-16 object-contain rounded-full">
         </div>
-        <span class="font-serif text-3xl font-bold text-marron hidden sm:block">Cœur & Conscience</span>
+        <span class="font-serif text-2xl font-bold text-marron hidden sm:block">Cœur & Conscience</span>
       </a>
       
-      <nav class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-marron">
+      <nav class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-marron/80">
         <a href="#vision" class="hover:text-teal transition-colors">Vision</a>
         <a href="#projets" class="hover:text-teal transition-colors">Projets</a>
         <a href="#participer" class="hover:text-teal transition-colors">Participer</a>
@@ -78,51 +75,51 @@
   </header>
 
   <!-- MENU MOBILE -->
-  <div id="mobile-menu" class="hidden fixed w-full top-28 z-40 bg-sable border-b-2 border-marron px-6 py-6 space-y-6">
+  <div id="mobile-menu" class="hidden fixed w-full top-24 z-40 bg-sable/95 backdrop-blur-xl border-b-2 border-marron px-6 py-6 space-y-6">
     <a href="#vision" class="block text-lg font-bold text-marron">Vision</a>
     <a href="#projets" class="block text-lg font-bold text-marron">Projets</a>
     <a href="#participer" class="block text-lg font-bold text-marron">Participer</a>
     <a href="#contact" class="block text-lg font-bold text-teal">Contact</a>
   </div>
 
-  <!-- HERO -->
-  <section class="relative max-w-7xl mx-auto px-6 pt-48 pb-24 grid lg:grid-cols-2 gap-16 items-center min-h-screen">
+  <!-- HERO PLEIN ÉCRAN -->
+  <section class="relative w-full h-screen min-h-[700px] flex items-center justify-center">
     
-    <div class="relative z-10">
-      <div class="inline-flex items-center gap-3 px-4 py-2 bg-white border-2 border-marron shadow-brutal mb-8 transform -rotate-2">
+    <!-- L'image de fond plein écran (à remplacer via CMS) -->
+    <div class="absolute inset-0 w-full h-full -z-10 bg-marron">
+      <img id="hero-image" src="" alt="Paysage Afrique" class="w-full h-full object-cover opacity-80">
+      <!-- Voile sombre pour que le texte blanc/lisible ressorte bien -->
+      <div class="absolute inset-0 bg-gradient-to-b from-marron/60 via-marron/30 to-sable/90"></div>
+    </div>
+
+    <!-- Conteneur de texte centré avec effet "Verre dépoli" -->
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto mt-20">
+      
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-3 px-5 py-2 bg-white/80 backdrop-blur-md border border-marron/20 rounded-full shadow-glass mb-8">
         <p class="text-xs font-bold tracking-[0.2em] uppercase text-marron">Association loi 1901</p>
       </div>
       
-      <h1 id="hero-titre" class="font-serif text-6xl lg:text-7xl font-bold text-marron leading-[1.05] mb-8">
+      <!-- Titre sur 2 lignes avec texte glassmorphism -->
+      <h1 id="hero-titre" class="font-serif text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-8 drop-shadow-lg">
         Chargement...
       </h1>
       
-      <p id="hero-texte" class="text-xl text-marron/80 mb-12 max-w-lg leading-relaxed font-semibold">
-        Chargement...
-      </p>
+      <!-- Texte d'intro dans une boîte transparente -->
+      <div class="bg-white/60 backdrop-blur-lg border border-white/40 p-6 md:p-8 rounded-2xl max-w-2xl mx-auto shadow-glass mb-10">
+        <p id="hero-texte" class="text-lg md:text-xl text-marron font-semibold leading-relaxed">
+          Chargement...
+        </p>
+      </div>
       
-      <div class="flex flex-wrap gap-4">
+      <!-- Boutons -->
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
         <a href="#participer" class="inline-flex items-center justify-center px-8 py-4 bg-teal text-white font-bold text-lg border-2 border-marron rounded-full shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
           Rejoindre la dynamique
         </a>
-        <a href="#vision" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-marron bg-white border-2 border-marron shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+        <a href="#vision" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-marron bg-white/80 backdrop-blur-md border-2 border-marron shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
           Découvrir l'approche
         </a>
-      </div>
-    </div>
-
-    <!-- Image Hero avec cadre graphique -->
-    <div class="relative flex justify-center items-center">
-      <!-- Ombre décalée Teal -->
-      <div class="absolute inset-0 bg-teal rounded-2xl transform translate-x-4 translate-y-4 border-2 border-marron"></div>
-      
-      <div class="relative w-full max-w-md aspect-[4/5] bg-white rounded-2xl border-2 border-marron overflow-hidden">
-        <img id="hero-image" src="" alt="Rencontre" class="w-full h-full object-cover">
-      </div>
-      
-      <!-- Badge décoratif -->
-      <div class="absolute -bottom-6 -left-6 bg-white border-2 border-marron px-6 py-3 rounded-xl shadow-brutal transform -rotate-3">
-        <p class="font-serif text-lg font-bold text-marron">Depuis 2026</p>
       </div>
     </div>
   </section>
@@ -130,7 +127,7 @@
   <!-- SEPARATEUR MOTIF -->
   <div class="w-full h-4 motif-separateur border-y-2 border-marron bg-sable"></div>
 
-  <!-- 4 DIMENSIONS -->
+  <!-- 4 DIMENSIONS (Cartes transparentes) -->
   <section class="max-w-7xl mx-auto px-6 py-24 relative z-10">
     <div id="liste-dimensions" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Rempli par JS -->
@@ -147,8 +144,9 @@
       <p id="vision-texte-2">Chargement...</p>
     </div>
 
-    <div class="mt-20 p-10 bg-white rounded-2xl border-2 border-marron shadow-brutal text-left">
-      <h3 class="font-serif text-3xl font-bold text-marron mb-8 text-center border-b-2 border-marron pb-4">Nos valeurs</h3>
+    <!-- Bloc des valeurs avec effet verre -->
+    <div class="mt-20 p-10 bg-white/60 backdrop-blur-md rounded-2xl border-2 border-marron shadow-brutal text-left">
+      <h3 class="font-serif text-3xl font-bold text-marron mb-8 text-center border-b-2 border-marron/20 pb-4">Nos valeurs</h3>
       <ul id="liste-valeurs" class="grid md:grid-cols-2 gap-x-12 gap-y-8 relative z-10">
         <!-- Rempli par JS -->
       </ul>
@@ -185,7 +183,7 @@
       
       <ul class="space-y-6">
         <li class="flex items-start gap-4">
-          <div class="mt-1 w-10 h-10 rounded-full bg-white border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">1</span></div>
+          <div class="mt-1 w-10 h-10 rounded-full bg-white/80 border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">1</span></div>
           <div><strong class="text-marron text-xl block mb-1">Devenir membre</strong><span class="text-marron/80 font-semibold">Soutenir l'association et participer aux assemblées.</span></div>
         </li>
         <li class="flex items-start gap-4">
@@ -193,7 +191,7 @@
           <div><strong class="text-marron text-xl block mb-1">Rejoindre le cercle</strong><span class="text-marron/80 font-semibold">Construire les orientations de demain.</span></div>
         </li>
         <li class="flex items-start gap-4">
-          <div class="mt-1 w-10 h-10 rounded-full bg-white border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">3</span></div>
+          <div class="mt-1 w-10 h-10 rounded-full bg-white/80 border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">3</span></div>
           <div><strong class="text-marron text-xl block mb-1">Proposer un projet</strong><span class="text-marron/80 font-semibold">À vocation humaine, sociale ou entrepreneuriale.</span></div>
         </li>
       </ul>
@@ -204,7 +202,7 @@
         <h3 class="font-serif text-3xl font-bold text-white mb-6">Prêt à nous rejoindre ?</h3>
         <p class="text-white/90 font-semibold mb-10">Les modalités d'adhésion et de don sont en cours de définition par le bureau de l'association.</p>
         
-        <a href="mailto:contact@coeur-et-conscience.org" class="inline-block w-full bg-white text-marron font-bold text-lg px-8 py-5 rounded-xl border-2 border-marron hover:bg-marron hover:text-sable transition-colors duration-300 shadow-brutal">
+        <a href="mailto:contact@coeur-et-conscience.org" class="inline-block w-full bg-white/90 backdrop-blur-sm text-marron font-bold text-lg px-8 py-5 rounded-xl border-2 border-marron hover:bg-marron hover:text-sable transition-colors duration-300 shadow-brutal">
           Nous envoyer un message
         </a>
       </div>
@@ -239,9 +237,16 @@
         document.getElementById('titre-page').textContent = data.titre_site;
         document.getElementById('meta-description').setAttribute('content', data.description_site);
         
-        document.getElementById('hero-titre').innerHTML = data.hero_titre.replace('naissance', '<span class="text-teal">naissance</span>');
+        // Gestion du titre : on force le retour à la ligne sur grand écran
+        let titreBrut = data.hero_titre;
+        // On coupe au milieu si possible pour faire 2 belles lignes
+        let titreFormate = titreBrut.replace('qui donnent', 'qui donnent <br class="hidden md:block">');
+        titreFormate = titreFormate.replace('naissance', '<span class="text-teal">naissance</span>');
+        document.getElementById('hero-titre').innerHTML = titreFormate;
+        
         document.getElementById('hero-texte').textContent = data.hero_texte;
         
+        // Image de fond
         if(data.hero_image) {
           document.getElementById('hero-image').src = data.hero_image;
         }
@@ -250,12 +255,12 @@
         document.getElementById('vision-texte-1').textContent = data.vision_texte_1;
         document.getElementById('vision-texte-2').textContent = data.vision_texte_2;
 
-        // Dimensions
+        // Dimensions (Cartes avec effet verre)
         const dimContainer = document.getElementById('liste-dimensions');
         dimContainer.innerHTML = '';
         data.dimensions.forEach((dim) => {
           dimContainer.innerHTML += `
-            <div class="bg-white p-8 rounded-2xl border-2 border-marron shadow-brutal hover:-translate-y-1 transition-transform duration-300">
+            <div class="bg-white/60 backdrop-blur-md p-8 rounded-2xl border-2 border-marron shadow-brutal hover:-translate-y-1 transition-transform duration-300">
               <div class="w-10 h-1 bg-teal mb-4"></div>
               <h3 class="text-marron font-bold text-xl mb-3">${dim.titre}</h3>
               <p class="text-marron/70 text-sm font-semibold leading-relaxed">${dim.texte}</p>
@@ -275,12 +280,12 @@
           `;
         });
 
-        // Projets
+        // Projets (Cartes avec photos et transparence)
         const projetsContainer = document.getElementById('liste-projets');
         projetsContainer.innerHTML = '';
         data.projets.forEach((projet) => {
           projetsContainer.innerHTML += `
-            <article class="group bg-white rounded-2xl border-2 border-marron shadow-brutal hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#2D1B15] transition-all duration-300 flex flex-col overflow-hidden">
+            <article class="group bg-white/70 backdrop-blur-md rounded-2xl border-2 border-marron shadow-brutal hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#2D1B15] transition-all duration-300 flex flex-col overflow-hidden">
               
               <div class="h-48 w-full border-b-2 border-marron overflow-hidden bg-sable">
                 <img src="${projet.image}" alt="${projet.titre}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
