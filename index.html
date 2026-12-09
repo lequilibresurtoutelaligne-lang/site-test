@@ -7,11 +7,13 @@
   <title id="titre-page">Cœur & Conscience</title>
   <meta name="description" id="meta-description" content="">
   
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F9F6F0'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D4882C'/%3E%3C/svg%3E">
+  <!-- Favicon (Ocre sur Marron) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232D1B15'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E89B23'/%3E%3C/svg%3E">
   
+  <!-- 2 Typographies uniquement -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -19,21 +21,18 @@
       theme: {
         extend: {
           colors: {
-            sable: '#F9F6F0',        /* Fond chaud */
-            sableFonce: '#EFE8DD',   
-            marron: '#2D1B15',       /* Texte très foncé (presque noir) */
-            bleuMajorelle: '#1B4D89',/* Bleu profond africain */
-            ocre: '#E89B23',         /* Jaune soleil */
-            terre: '#C85A17',        /* Orange terre cuite */
-            emeraude: '#1E7D5E',     /* Vert tropical */
+            sable: '#F9F6F0',      /* Couleur 1 : Fond */
+            marron: '#2D1B15',     /* Couleur 2 : Texte & Bordures */
+            ocre: '#E89B23',       /* Couleur 3 : Accents */
           },
           fontFamily: {
-            serif: ['Playfair Display', 'serif'],
-            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'], /* Typo 1 */
+            sans: ['Outfit', 'sans-serif'],       /* Typo 2 */
           },
           boxShadow: {
-            'hard': '8px 8px 0px 0px rgba(45, 27, 21, 1)',
-            'hard-bleu': '8px 8px 0px 0px #1B4D89',
+            'brutal': '6px 6px 0px 0px #2D1B15',
+            'brutal-hover': '2px 2px 0px 0px #2D1B15',
+            'brutal-ocre': '6px 6px 0px 0px #E89B23',
           }
         }
       }
@@ -41,41 +40,38 @@
   </script>
 
   <style>
-    /* Texture de fond style toile de jute */
+    /* Texture de fond très légère pour le côté chaleureux */
     body {
       background-color: #F9F6F0;
-      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
       color: #2D1B15;
     }
 
-    /* Bandeau motif africain */
-    .motif-africain {
-      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 L20 0 L40 20 L20 40 Z' fill='%23E89B23' opacity='0.2'/%3E%3C/svg%3E");
-    }
-
-    .text-outline {
-      -webkit-text-stroke: 1.5px #2D1B15;
-      color: transparent;
+    /* Motif géométrique africain subtil pour séparer les sections */
+    .motif-separateur {
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0 L40 20 L20 40 L0 20 Z' fill='%232D1B15' opacity='0.1'/%3E%3C/svg%3E");
+      background-size: 20px 20px;
     }
   </style>
 </head>
-<body class="antialiased overflow-x-hidden selection:bg-ocre selection:text-marron">
+<body class="antialiased overflow-x-hidden selection:bg-ocre selection:text-marron font-sans">
 
   <!-- HEADER -->
-  <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-sable/90 backdrop-blur-md border-b-2 border-marron">
+  <header class="fixed w-full top-0 z-50 bg-sable/95 backdrop-blur-md border-b-2 border-marron">
     <div class="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between">
       <a href="/" class="flex items-center gap-5 group">
-        <div class="bg-white p-1.5 rounded-full shadow-md border-2 border-marron group-hover:scale-105 transition-transform duration-300">
+        <!-- Logo bien visible -->
+        <div class="bg-white p-1 rounded-full border-2 border-marron shadow-brutal group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all duration-300">
           <img src="logo.png" alt="Logo" class="w-20 h-20 object-contain rounded-full">
         </div>
-        <span class="font-serif text-3xl font-bold text-marron tracking-wide hidden sm:block">Cœur & Conscience</span>
+        <span class="font-serif text-3xl font-bold text-marron hidden sm:block">Cœur & Conscience</span>
       </a>
       
       <nav class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-marron">
-        <a href="#vision" class="hover:text-terre transition-colors border-b-2 border-transparent hover:border-terre pb-1">Vision</a>
-        <a href="#projets" class="hover:text-terre transition-colors border-b-2 border-transparent hover:border-terre pb-1">Projets</a>
-        <a href="#participer" class="hover:text-terre transition-colors border-b-2 border-transparent hover:border-terre pb-1">Participer</a>
-        <a href="#contact" class="px-6 py-2.5 bg-marron text-sable rounded-full hover:bg-terre transition-all shadow-[4px_4px_0px_0px_#E89B23] hover:translate-x-1 hover:translate-y-1 hover:shadow-none">Contact</a>
+        <a href="#vision" class="hover:text-ocre transition-colors">Vision</a>
+        <a href="#projets" class="hover:text-ocre transition-colors">Projets</a>
+        <a href="#participer" class="hover:text-ocre transition-colors">Participer</a>
+        <a href="#contact" class="px-6 py-2.5 bg-ocre text-marron border-2 border-marron rounded-full shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">Contact</a>
       </nav>
       
       <button id="menu-btn" class="md:hidden text-marron"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
@@ -83,19 +79,18 @@
   </header>
 
   <!-- MENU MOBILE -->
-  <div id="mobile-menu" class="hidden fixed w-full top-28 z-40 bg-sable border-b-2 border-marron px-6 py-6 space-y-6 shadow-xl">
-    <a href="#vision" class="block text-lg font-bold text-marron">Notre vision</a>
-    <a href="#projets" class="block text-lg font-bold text-marron">Nos projets</a>
+  <div id="mobile-menu" class="hidden fixed w-full top-28 z-40 bg-sable border-b-2 border-marron px-6 py-6 space-y-6">
+    <a href="#vision" class="block text-lg font-bold text-marron">Vision</a>
+    <a href="#projets" class="block text-lg font-bold text-marron">Projets</a>
     <a href="#participer" class="block text-lg font-bold text-marron">Participer</a>
-    <a href="#contact" class="block text-lg font-bold text-terre">Contact</a>
+    <a href="#contact" class="block text-lg font-bold text-ocre">Contact</a>
   </div>
 
   <!-- HERO -->
   <section class="relative max-w-7xl mx-auto px-6 pt-48 pb-24 grid lg:grid-cols-2 gap-16 items-center min-h-screen">
     
-    <!-- Texte Hero -->
     <div class="relative z-10">
-      <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-ocre border-2 border-marron shadow-[3px_3px_0px_0px_#2D1B15] mb-8">
+      <div class="inline-flex items-center gap-3 px-4 py-2 bg-white border-2 border-marron shadow-brutal mb-8 transform -rotate-2">
         <p class="text-xs font-bold tracking-[0.2em] uppercase text-marron">Association loi 1901</p>
       </div>
       
@@ -103,46 +98,40 @@
         Chargement...
       </h1>
       
-      <p id="hero-texte" class="text-xl text-marron/80 mb-12 max-w-lg leading-relaxed font-medium">
+      <p id="hero-texte" class="text-xl text-marron/80 mb-12 max-w-lg leading-relaxed font-semibold">
         Chargement...
       </p>
       
       <div class="flex flex-wrap gap-4">
-        <a href="#participer" class="inline-flex items-center justify-center px-8 py-4 bg-terre text-white font-bold rounded-full border-2 border-marron shadow-[4px_4px_0px_0px_#2D1B15] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+        <a href="#participer" class="inline-flex items-center justify-center px-8 py-4 bg-ocre text-marron font-bold text-lg border-2 border-marron rounded-full shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
           Rejoindre la dynamique
         </a>
-        <a href="#vision" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-marron bg-white border-2 border-marron hover:bg-sableFonce transition-all">
+        <a href="#vision" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-marron bg-white border-2 border-marron shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
           Découvrir l'approche
         </a>
       </div>
     </div>
 
-    <!-- Image Hero (Décalée et colorée) -->
+    <!-- Image Hero avec cadre graphique -->
     <div class="relative flex justify-center items-center">
-      <!-- Forme de fond (jaune) -->
-      <div class="absolute inset-0 bg-ocre rounded-full blur-3xl opacity-30 animate-pulse"></div>
+      <!-- Ombre décalée Ocre -->
+      <div class="absolute inset-0 bg-ocre rounded-2xl transform translate-x-4 translate-y-4 border-2 border-marron"></div>
       
-      <div class="relative w-full max-w-md">
-        <!-- Cadre décalé -->
-        <div class="absolute inset-0 border-4 border-marron rounded-2xl transform translate-x-4 translate-y-4 bg-bleuMajorelle"></div>
-        
-        <!-- L'image elle-même -->
-        <div class="relative overflow-hidden rounded-2xl border-4 border-marron aspect-[4/5] bg-sableFonce shadow-xl">
-          <img id="hero-image" src="" alt="Rencontre" class="w-full h-full object-cover">
-        </div>
-        
-        <!-- Petit badge décoratif -->
-        <div class="absolute -bottom-6 -left-6 bg-ocre border-2 border-marron px-6 py-3 rounded-xl shadow-[4px_4px_0px_0px_#2D1B15] transform -rotate-6">
-          <p class="font-serif text-lg font-bold text-marron">Depuis 2026</p>
-        </div>
+      <div class="relative w-full max-w-md aspect-[4/5] bg-white rounded-2xl border-2 border-marron overflow-hidden">
+        <img id="hero-image" src="" alt="Rencontre" class="w-full h-full object-cover">
+      </div>
+      
+      <!-- Badge décoratif -->
+      <div class="absolute -bottom-6 -left-6 bg-white border-2 border-marron px-6 py-3 rounded-xl shadow-brutal transform -rotate-3">
+        <p class="font-serif text-lg font-bold text-marron">Depuis 2026</p>
       </div>
     </div>
   </section>
 
-  <!-- BANDEAU MOTIF -->
-  <div class="w-full h-8 motif-africain border-y-2 border-marron bg-bleuMajorelle"></div>
+  <!-- SEPARATEUR MOTIF -->
+  <div class="w-full h-4 motif-separateur border-y-2 border-marron bg-sable"></div>
 
-  <!-- 4 DIMENSIONS (Cartes colorées) -->
+  <!-- 4 DIMENSIONS -->
   <section class="max-w-7xl mx-auto px-6 py-24 relative z-10">
     <div id="liste-dimensions" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Rempli par JS -->
@@ -151,16 +140,16 @@
 
   <!-- VISION -->
   <section id="vision" class="max-w-5xl mx-auto px-6 py-24 text-center relative z-10">
-    <p class="text-terre font-bold tracking-[0.2em] uppercase text-xs mb-6">Notre raison d'être</p>
+    <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm mb-6">Notre raison d'être</p>
     <h2 id="vision-titre" class="font-serif text-4xl md:text-6xl font-bold text-marron mb-10 leading-tight">Chargement...</h2>
     
-    <div class="space-y-6 text-xl text-marron/80 font-medium leading-relaxed max-w-3xl mx-auto">
+    <div class="space-y-6 text-xl text-marron/80 font-semibold leading-relaxed max-w-3xl mx-auto">
       <p id="vision-texte-1">Chargement...</p>
       <p id="vision-texte-2">Chargement...</p>
     </div>
 
-    <div class="mt-20 p-10 bg-white rounded-3xl border-4 border-marron shadow-[8px_8px_0px_0px_#1B4D89] relative overflow-hidden text-left">
-      <h3 class="font-serif text-3xl font-bold text-marron mb-8 text-center">Nos valeurs</h3>
+    <div class="mt-20 p-10 bg-white rounded-2xl border-2 border-marron shadow-brutal text-left">
+      <h3 class="font-serif text-3xl font-bold text-marron mb-8 text-center border-b-2 border-marron pb-4">Nos valeurs</h3>
       <ul id="liste-valeurs" class="grid md:grid-cols-2 gap-x-12 gap-y-8 relative z-10">
         <!-- Rempli par JS -->
       </ul>
@@ -170,9 +159,9 @@
   <!-- PROJETS -->
   <section id="projets" class="max-w-7xl mx-auto px-6 py-24 relative z-10">
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="text-terre font-bold tracking-[0.2em] uppercase text-xs mb-4">Nos initiatives</p>
+      <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm mb-4">Nos initiatives</p>
       <h2 class="font-serif text-4xl md:text-5xl font-bold text-marron mb-6">Des projets en construction.</h2>
-      <p class="text-lg text-marron/80 font-medium">L'association développe une démarche collective reposant sur les rencontres.</p>
+      <p class="text-lg text-marron/80 font-semibold">L'association développe une démarche collective reposant sur les rencontres.</p>
     </div>
 
     <div id="liste-projets" class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -181,12 +170,9 @@
   </section>
 
   <!-- CITATION -->
-  <section class="py-32 relative overflow-hidden bg-bleuMajorelle border-y-4 border-marron">
-    <!-- Motif Adinkra en fond -->
-    <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M30 0 L60 30 L30 60 L0 30 Z%22 fill=%22none%22 stroke=%22%23FFF%22 stroke-width=%222%22/%3E%3C/svg%3E');"></div>
-    
+  <section class="py-32 relative overflow-hidden bg-marron border-y-4 border-ocre">
     <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
-      <blockquote class="font-serif text-3xl md:text-5xl italic text-white leading-tight mb-8">« Si on est dix à faire des petits pas, ça va faire un beau chemin. »</blockquote>
+      <blockquote class="font-serif text-3xl md:text-5xl italic text-sable leading-tight mb-8">« Si on est dix à faire des petits pas, ça va faire un beau chemin. »</blockquote>
       <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm">— Compte rendu du 3 septembre 2026</p>
     </div>
   </section>
@@ -194,32 +180,32 @@
   <!-- PARTICIPER -->
   <section id="participer" class="max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-20 relative z-10">
     <div>
-      <p class="text-terre font-bold tracking-[0.2em] uppercase text-xs mb-4">Rejoindre le mouvement</p>
+      <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm mb-4">Rejoindre le mouvement</p>
       <h2 class="font-serif text-4xl md:text-5xl font-bold text-marron mb-8">Chacun peut contribuer.</h2>
-      <p class="text-xl text-marron/80 mb-10 font-medium leading-relaxed">Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez nous rejoindre selon vos envies et vos compétences.</p>
+      <p class="text-xl text-marron/80 mb-10 font-semibold leading-relaxed">Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez nous rejoindre selon vos envies et vos compétences.</p>
       
       <ul class="space-y-6">
         <li class="flex items-start gap-4">
-          <div class="mt-1 w-10 h-10 rounded-full bg-ocre border-2 border-marron shadow-[2px_2px_0px_0px_#2D1B15] flex items-center justify-center shrink-0"><span class="text-marron text-lg font-bold">1</span></div>
-          <div><strong class="text-marron text-xl block mb-1">Devenir membre</strong><span class="text-marron/80">Soutenir l'association et participer aux assemblées.</span></div>
+          <div class="mt-1 w-10 h-10 rounded-full bg-white border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">1</span></div>
+          <div><strong class="text-marron text-xl block mb-1">Devenir membre</strong><span class="text-marron/80 font-semibold">Soutenir l'association et participer aux assemblées.</span></div>
         </li>
         <li class="flex items-start gap-4">
-          <div class="mt-1 w-10 h-10 rounded-full bg-emeraude border-2 border-marron shadow-[2px_2px_0px_0px_#2D1B15] flex items-center justify-center shrink-0"><span class="text-white text-lg font-bold">2</span></div>
-          <div><strong class="text-marron text-xl block mb-1">Rejoindre le cercle</strong><span class="text-marron/80">Construire les orientations de demain.</span></div>
+          <div class="mt-1 w-10 h-10 rounded-full bg-ocre border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">2</span></div>
+          <div><strong class="text-marron text-xl block mb-1">Rejoindre le cercle</strong><span class="text-marron/80 font-semibold">Construire les orientations de demain.</span></div>
         </li>
         <li class="flex items-start gap-4">
-          <div class="mt-1 w-10 h-10 rounded-full bg-bleuMajorelle border-2 border-marron shadow-[2px_2px_0px_0px_#2D1B15] flex items-center justify-center shrink-0"><span class="text-white text-lg font-bold">3</span></div>
-          <div><strong class="text-marron text-xl block mb-1">Proposer un projet</strong><span class="text-marron/80">À vocation humaine, sociale ou entrepreneuriale.</span></div>
+          <div class="mt-1 w-10 h-10 rounded-full bg-white border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">3</span></div>
+          <div><strong class="text-marron text-xl block mb-1">Proposer un projet</strong><span class="text-marron/80 font-semibold">À vocation humaine, sociale ou entrepreneuriale.</span></div>
         </li>
       </ul>
     </div>
 
     <div class="relative">
-      <div class="relative bg-ocre p-10 rounded-3xl border-4 border-marron shadow-[8px_8px_0px_0px_#2D1B15] h-full flex flex-col justify-center text-center">
+      <div class="relative bg-ocre p-10 rounded-2xl border-2 border-marron shadow-brutal h-full flex flex-col justify-center text-center">
         <h3 class="font-serif text-3xl font-bold text-marron mb-6">Prêt à nous rejoindre ?</h3>
-        <p class="text-marron/80 font-medium mb-10">Les modalités d'adhésion et de don sont en cours de définition par le bureau de l'association.</p>
+        <p class="text-marron/90 font-semibold mb-10">Les modalités d'adhésion et de don sont en cours de définition par le bureau de l'association.</p>
         
-        <a href="mailto:contact@coeur-et-conscience.org" class="inline-block w-full bg-marron text-sable font-bold text-lg px-8 py-5 rounded-xl border-2 border-marron hover:bg-white hover:text-marron transition-colors duration-300 shadow-lg">
+        <a href="mailto:contact@coeur-et-conscience.org" class="inline-block w-full bg-white text-marron font-bold text-lg px-8 py-5 rounded-xl border-2 border-marron hover:bg-marron hover:text-sable transition-colors duration-300 shadow-brutal">
           Nous envoyer un message
         </a>
       </div>
@@ -227,13 +213,13 @@
   </section>
 
   <!-- FOOTER -->
-  <footer id="contact" class="border-t-4 border-marron py-16 relative z-10 bg-white">
+  <footer id="contact" class="border-t-2 border-marron py-12 relative z-10 bg-sable">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
       <div class="flex items-center gap-4">
-        <img src="logo.png" alt="Logo" class="w-20 h-20 object-contain rounded-full bg-white border-2 border-marron p-1">
+        <img src="logo.png" alt="Logo" class="w-16 h-16 object-contain rounded-full bg-white border-2 border-marron p-1">
         <span class="font-serif text-2xl font-bold text-marron">Cœur & Conscience</span>
       </div>
-      <div class="text-sm font-medium text-marron/70 text-center md:text-right">
+      <div class="text-sm font-semibold text-marron/70 text-center md:text-right">
         <p>© 2026 Cœur & Conscience. Tous droits réservés.</p>
         <p class="mt-1">Association loi 1901 · RNA : W463005430</p>
       </div>
@@ -242,20 +228,21 @@
 
   <!-- SCRIPTS -->
   <script>
+    // Menu mobile
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
     if (btn && menu) { btn.addEventListener('click', () => menu.classList.toggle('hidden')); }
 
+    // Chargement du contenu
     fetch('content.json')
       .then(response => response.json())
       .then(data => {
         document.getElementById('titre-page').textContent = data.titre_site;
         document.getElementById('meta-description').setAttribute('content', data.description_site);
         
-        document.getElementById('hero-titre').innerHTML = data.hero_titre.replace('naissance', '<span class="text-terre">naissance</span>');
+        document.getElementById('hero-titre').innerHTML = data.hero_titre.replace('naissance', '<span class="text-ocre">naissance</span>');
         document.getElementById('hero-texte').textContent = data.hero_texte;
         
-        // Charger l'image du Hero
         if(data.hero_image) {
           document.getElementById('hero-image').src = data.hero_image;
         }
@@ -264,53 +251,50 @@
         document.getElementById('vision-texte-1').textContent = data.vision_texte_1;
         document.getElementById('vision-texte-2').textContent = data.vision_texte_2;
 
-        // 4 Dimensions (Cartes style "Post-it" colorés)
+        // Dimensions (Cartes blanches, bordure marron, accent ocre)
         const dimContainer = document.getElementById('liste-dimensions');
         dimContainer.innerHTML = '';
-        const bgColors = ['bg-ocre', 'bg-emeraude', 'bg-bleuMajorelle', 'bg-terre'];
-        const textColors = ['text-marron', 'text-white', 'text-white', 'text-white'];
-        
-        data.dimensions.forEach((dim, index) => {
+        data.dimensions.forEach((dim) => {
           dimContainer.innerHTML += `
-            <div class="${bgColors[index % 4]} p-8 rounded-2xl border-2 border-marron shadow-[4px_4px_0px_0px_#2D1B15] hover:-translate-y-2 transition-transform duration-300">
-              <h3 class="${textColors[index % 4]} font-bold text-xl mb-3">${dim.titre}</h3>
-              <p class="${textColors[index % 4]} opacity-90 text-sm font-medium leading-relaxed">${dim.texte}</p>
+            <div class="bg-white p-8 rounded-2xl border-2 border-marron shadow-brutal hover:-translate-y-1 transition-transform duration-300">
+              <div class="w-10 h-1 bg-ocre mb-4"></div>
+              <h3 class="text-marron font-bold text-xl mb-3">${dim.titre}</h3>
+              <p class="text-marron/70 text-sm font-semibold leading-relaxed">${dim.texte}</p>
             </div>
           `;
         });
 
-        // Valeurs
+        // Valeurs (Bordures ocre)
         const valeursContainer = document.getElementById('liste-valeurs');
         valeursContainer.innerHTML = '';
-        data.valeurs.forEach((val, index) => {
+        data.valeurs.forEach((val) => {
           valeursContainer.innerHTML += `
-            <li class="flex flex-col gap-1 border-l-4 border-terre pl-4">
+            <li class="flex flex-col gap-1 border-l-4 border-ocre pl-4">
               <strong class="text-marron text-lg">${val.titre}</strong> 
-              <span class="text-marron/70 font-medium">${val.texte}</span>
+              <span class="text-marron/70 font-semibold">${val.texte}</span>
             </li>
           `;
         });
 
-        // Projets (Cartes avec Photo)
+        // Projets (Cartes avec photo et étiquette Ocre)
         const projetsContainer = document.getElementById('liste-projets');
         projetsContainer.innerHTML = '';
-        data.projets.forEach((projet, index) => {
+        data.projets.forEach((projet) => {
           projetsContainer.innerHTML += `
-            <article class="group bg-white rounded-3xl border-2 border-marron shadow-[6px_6px_0px_0px_#2D1B15] hover:-translate-y-2 hover:shadow-[10px_10px_0px_0px_#2D1B15] transition-all duration-300 flex flex-col overflow-hidden">
+            <article class="group bg-white rounded-2xl border-2 border-marron shadow-brutal hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#2D1B15] transition-all duration-300 flex flex-col overflow-hidden">
               
-              <!-- Image du projet -->
-              <div class="h-48 w-full border-b-2 border-marron overflow-hidden bg-sableFonce">
-                <img src="${projet.image}" alt="${projet.titre}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <div class="h-48 w-full border-b-2 border-marron overflow-hidden bg-sable">
+                <img src="${projet.image}" alt="${projet.titre}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
 
               <div class="p-8 flex-grow flex flex-col">
                 <div class="mb-4">
-                  <span class="text-xs font-bold uppercase tracking-wider text-white bg-terre px-3 py-1 rounded-full border-2 border-marron">${projet.etiquette}</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-marron bg-ocre px-3 py-1 rounded-full border-2 border-marron">${projet.etiquette}</span>
                 </div>
                 
                 <h3 class="font-serif text-2xl font-bold text-marron mb-2">${projet.titre}</h3>
-                <p class="text-xs font-bold text-emeraude mb-4 uppercase tracking-wider">${projet.porteur}</p>
-                <p class="text-sm text-marron/80 font-medium leading-relaxed flex-grow">${projet.description}</p>
+                <p class="text-xs font-bold text-marron/60 mb-4 uppercase tracking-wider">${projet.porteur}</p>
+                <p class="text-sm text-marron/80 font-semibold leading-relaxed flex-grow">${projet.description}</p>
               </div>
             </article>
           `;
