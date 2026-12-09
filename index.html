@@ -7,8 +7,8 @@
   <title id="titre-page">Cœur & Conscience</title>
   <meta name="description" id="meta-description" content="">
   
-  <!-- Favicon (Ocre sur Marron) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232D1B15'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E89B23'/%3E%3C/svg%3E">
+  <!-- Favicon (Teal sur Marron) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232D1B15'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230F766E'/%3E%3C/svg%3E">
   
   <!-- 2 Typographies uniquement -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
           colors: {
             sable: '#F9F6F0',      /* Couleur 1 : Fond */
             marron: '#2D1B15',     /* Couleur 2 : Texte & Bordures */
-            ocre: '#E89B23',       /* Couleur 3 : Accents */
+            teal: '#0F766E',       /* Couleur 3 : Accent (Bleu-vert) */
           },
           fontFamily: {
             serif: ['Playfair Display', 'serif'], /* Typo 1 */
@@ -32,7 +32,6 @@
           boxShadow: {
             'brutal': '6px 6px 0px 0px #2D1B15',
             'brutal-hover': '2px 2px 0px 0px #2D1B15',
-            'brutal-ocre': '6px 6px 0px 0px #E89B23',
           }
         }
       }
@@ -47,14 +46,14 @@
       color: #2D1B15;
     }
 
-    /* Motif géométrique africain subtil pour séparer les sections */
+    /* Motif géométrique africain subtil */
     .motif-separateur {
       background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0 L40 20 L20 40 L0 20 Z' fill='%232D1B15' opacity='0.1'/%3E%3C/svg%3E");
       background-size: 20px 20px;
     }
   </style>
 </head>
-<body class="antialiased overflow-x-hidden selection:bg-ocre selection:text-marron font-sans">
+<body class="antialiased overflow-x-hidden selection:bg-teal selection:text-white font-sans">
 
   <!-- HEADER -->
   <header class="fixed w-full top-0 z-50 bg-sable/95 backdrop-blur-md border-b-2 border-marron">
@@ -68,10 +67,10 @@
       </a>
       
       <nav class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-marron">
-        <a href="#vision" class="hover:text-ocre transition-colors">Vision</a>
-        <a href="#projets" class="hover:text-ocre transition-colors">Projets</a>
-        <a href="#participer" class="hover:text-ocre transition-colors">Participer</a>
-        <a href="#contact" class="px-6 py-2.5 bg-ocre text-marron border-2 border-marron rounded-full shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">Contact</a>
+        <a href="#vision" class="hover:text-teal transition-colors">Vision</a>
+        <a href="#projets" class="hover:text-teal transition-colors">Projets</a>
+        <a href="#participer" class="hover:text-teal transition-colors">Participer</a>
+        <a href="#contact" class="px-6 py-2.5 bg-teal text-white border-2 border-marron rounded-full shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">Contact</a>
       </nav>
       
       <button id="menu-btn" class="md:hidden text-marron"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
@@ -83,7 +82,7 @@
     <a href="#vision" class="block text-lg font-bold text-marron">Vision</a>
     <a href="#projets" class="block text-lg font-bold text-marron">Projets</a>
     <a href="#participer" class="block text-lg font-bold text-marron">Participer</a>
-    <a href="#contact" class="block text-lg font-bold text-ocre">Contact</a>
+    <a href="#contact" class="block text-lg font-bold text-teal">Contact</a>
   </div>
 
   <!-- HERO -->
@@ -103,7 +102,7 @@
       </p>
       
       <div class="flex flex-wrap gap-4">
-        <a href="#participer" class="inline-flex items-center justify-center px-8 py-4 bg-ocre text-marron font-bold text-lg border-2 border-marron rounded-full shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+        <a href="#participer" class="inline-flex items-center justify-center px-8 py-4 bg-teal text-white font-bold text-lg border-2 border-marron rounded-full shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
           Rejoindre la dynamique
         </a>
         <a href="#vision" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-marron bg-white border-2 border-marron shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
@@ -114,8 +113,8 @@
 
     <!-- Image Hero avec cadre graphique -->
     <div class="relative flex justify-center items-center">
-      <!-- Ombre décalée Ocre -->
-      <div class="absolute inset-0 bg-ocre rounded-2xl transform translate-x-4 translate-y-4 border-2 border-marron"></div>
+      <!-- Ombre décalée Teal -->
+      <div class="absolute inset-0 bg-teal rounded-2xl transform translate-x-4 translate-y-4 border-2 border-marron"></div>
       
       <div class="relative w-full max-w-md aspect-[4/5] bg-white rounded-2xl border-2 border-marron overflow-hidden">
         <img id="hero-image" src="" alt="Rencontre" class="w-full h-full object-cover">
@@ -140,7 +139,7 @@
 
   <!-- VISION -->
   <section id="vision" class="max-w-5xl mx-auto px-6 py-24 text-center relative z-10">
-    <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm mb-6">Notre raison d'être</p>
+    <p class="text-teal font-bold tracking-[0.2em] uppercase text-sm mb-6">Notre raison d'être</p>
     <h2 id="vision-titre" class="font-serif text-4xl md:text-6xl font-bold text-marron mb-10 leading-tight">Chargement...</h2>
     
     <div class="space-y-6 text-xl text-marron/80 font-semibold leading-relaxed max-w-3xl mx-auto">
@@ -159,7 +158,7 @@
   <!-- PROJETS -->
   <section id="projets" class="max-w-7xl mx-auto px-6 py-24 relative z-10">
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm mb-4">Nos initiatives</p>
+      <p class="text-teal font-bold tracking-[0.2em] uppercase text-sm mb-4">Nos initiatives</p>
       <h2 class="font-serif text-4xl md:text-5xl font-bold text-marron mb-6">Des projets en construction.</h2>
       <p class="text-lg text-marron/80 font-semibold">L'association développe une démarche collective reposant sur les rencontres.</p>
     </div>
@@ -170,17 +169,17 @@
   </section>
 
   <!-- CITATION -->
-  <section class="py-32 relative overflow-hidden bg-marron border-y-4 border-ocre">
+  <section class="py-32 relative overflow-hidden bg-marron border-y-4 border-teal">
     <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
       <blockquote class="font-serif text-3xl md:text-5xl italic text-sable leading-tight mb-8">« Si on est dix à faire des petits pas, ça va faire un beau chemin. »</blockquote>
-      <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm">— Compte rendu du 3 septembre 2026</p>
+      <p class="text-teal font-bold tracking-[0.2em] uppercase text-sm">— Compte rendu du 3 septembre 2026</p>
     </div>
   </section>
 
   <!-- PARTICIPER -->
   <section id="participer" class="max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-20 relative z-10">
     <div>
-      <p class="text-ocre font-bold tracking-[0.2em] uppercase text-sm mb-4">Rejoindre le mouvement</p>
+      <p class="text-teal font-bold tracking-[0.2em] uppercase text-sm mb-4">Rejoindre le mouvement</p>
       <h2 class="font-serif text-4xl md:text-5xl font-bold text-marron mb-8">Chacun peut contribuer.</h2>
       <p class="text-xl text-marron/80 mb-10 font-semibold leading-relaxed">Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez nous rejoindre selon vos envies et vos compétences.</p>
       
@@ -190,7 +189,7 @@
           <div><strong class="text-marron text-xl block mb-1">Devenir membre</strong><span class="text-marron/80 font-semibold">Soutenir l'association et participer aux assemblées.</span></div>
         </li>
         <li class="flex items-start gap-4">
-          <div class="mt-1 w-10 h-10 rounded-full bg-ocre border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-marron text-lg font-bold">2</span></div>
+          <div class="mt-1 w-10 h-10 rounded-full bg-teal border-2 border-marron flex items-center justify-center shrink-0 shadow-brutal"><span class="text-white text-lg font-bold">2</span></div>
           <div><strong class="text-marron text-xl block mb-1">Rejoindre le cercle</strong><span class="text-marron/80 font-semibold">Construire les orientations de demain.</span></div>
         </li>
         <li class="flex items-start gap-4">
@@ -201,9 +200,9 @@
     </div>
 
     <div class="relative">
-      <div class="relative bg-ocre p-10 rounded-2xl border-2 border-marron shadow-brutal h-full flex flex-col justify-center text-center">
-        <h3 class="font-serif text-3xl font-bold text-marron mb-6">Prêt à nous rejoindre ?</h3>
-        <p class="text-marron/90 font-semibold mb-10">Les modalités d'adhésion et de don sont en cours de définition par le bureau de l'association.</p>
+      <div class="relative bg-teal p-10 rounded-2xl border-2 border-marron shadow-brutal h-full flex flex-col justify-center text-center">
+        <h3 class="font-serif text-3xl font-bold text-white mb-6">Prêt à nous rejoindre ?</h3>
+        <p class="text-white/90 font-semibold mb-10">Les modalités d'adhésion et de don sont en cours de définition par le bureau de l'association.</p>
         
         <a href="mailto:contact@coeur-et-conscience.org" class="inline-block w-full bg-white text-marron font-bold text-lg px-8 py-5 rounded-xl border-2 border-marron hover:bg-marron hover:text-sable transition-colors duration-300 shadow-brutal">
           Nous envoyer un message
@@ -240,7 +239,7 @@
         document.getElementById('titre-page').textContent = data.titre_site;
         document.getElementById('meta-description').setAttribute('content', data.description_site);
         
-        document.getElementById('hero-titre').innerHTML = data.hero_titre.replace('naissance', '<span class="text-ocre">naissance</span>');
+        document.getElementById('hero-titre').innerHTML = data.hero_titre.replace('naissance', '<span class="text-teal">naissance</span>');
         document.getElementById('hero-texte').textContent = data.hero_texte;
         
         if(data.hero_image) {
@@ -251,32 +250,32 @@
         document.getElementById('vision-texte-1').textContent = data.vision_texte_1;
         document.getElementById('vision-texte-2').textContent = data.vision_texte_2;
 
-        // Dimensions (Cartes blanches, bordure marron, accent ocre)
+        // Dimensions
         const dimContainer = document.getElementById('liste-dimensions');
         dimContainer.innerHTML = '';
         data.dimensions.forEach((dim) => {
           dimContainer.innerHTML += `
             <div class="bg-white p-8 rounded-2xl border-2 border-marron shadow-brutal hover:-translate-y-1 transition-transform duration-300">
-              <div class="w-10 h-1 bg-ocre mb-4"></div>
+              <div class="w-10 h-1 bg-teal mb-4"></div>
               <h3 class="text-marron font-bold text-xl mb-3">${dim.titre}</h3>
               <p class="text-marron/70 text-sm font-semibold leading-relaxed">${dim.texte}</p>
             </div>
           `;
         });
 
-        // Valeurs (Bordures ocre)
+        // Valeurs
         const valeursContainer = document.getElementById('liste-valeurs');
         valeursContainer.innerHTML = '';
         data.valeurs.forEach((val) => {
           valeursContainer.innerHTML += `
-            <li class="flex flex-col gap-1 border-l-4 border-ocre pl-4">
+            <li class="flex flex-col gap-1 border-l-4 border-teal pl-4">
               <strong class="text-marron text-lg">${val.titre}</strong> 
               <span class="text-marron/70 font-semibold">${val.texte}</span>
             </li>
           `;
         });
 
-        // Projets (Cartes avec photo et étiquette Ocre)
+        // Projets
         const projetsContainer = document.getElementById('liste-projets');
         projetsContainer.innerHTML = '';
         data.projets.forEach((projet) => {
@@ -289,7 +288,7 @@
 
               <div class="p-8 flex-grow flex flex-col">
                 <div class="mb-4">
-                  <span class="text-xs font-bold uppercase tracking-wider text-marron bg-ocre px-3 py-1 rounded-full border-2 border-marron">${projet.etiquette}</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-white bg-teal px-3 py-1 rounded-full border-2 border-marron">${projet.etiquette}</span>
                 </div>
                 
                 <h3 class="font-serif text-2xl font-bold text-marron mb-2">${projet.titre}</h3>
