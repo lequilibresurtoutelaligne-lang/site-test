@@ -28,8 +28,8 @@
             sans: ['Outfit', 'sans-serif'],
           },
           boxShadow: {
-            'glass': '0 8px 32px 0 rgba(45, 27, 21, 0.1)', /* Ombre chaude, pas grise */
-            'glass-hover': '0 12px 40px 0 rgba(45, 27, 21, 0.15)',
+            'warm': '0 10px 40px -10px rgba(45, 27, 21, 0.15)', /* Ombre chaude au lieu de grise */
+            'warm-hover': '0 20px 40px -10px rgba(45, 27, 21, 0.25)',
           }
         }
       }
@@ -42,14 +42,6 @@
       background-color: #F9F6F0;
       background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
       color: #2D1B15;
-    }
-
-    /* Effet de verre très lumineux (blanc cassé) */
-    .glass-panel {
-      background-color: rgba(255, 255, 255, 0.75); /* Plus blanc, moins transparent */
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.8); /* Bordure blanche pour la lumière */
     }
   </style>
 </head>
@@ -84,20 +76,19 @@
     <a href="#contact" class="block text-lg font-bold text-or">Contact</a>
   </div>
 
-  <!-- HERO (Plein écran, sans fondu gris) -->
+  <!-- HERO -->
   <section class="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-sable">
     
-    <!-- Image de fond -->
+    <!-- Image de fond avec un voile MARRON (pas noir) -->
     <div class="absolute inset-0 w-full h-full">
       <img id="hero-image" src="https://images.unsplash.com/photo-1543822189-2e9c197b0260?q=80&w=2070&auto=format&fit=crop" alt="Baobab Afrique" class="w-full h-full object-cover object-center">
-      <!-- Léger voile sombre uniquement pour lire le texte blanc -->
-      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="absolute inset-0 bg-[#2D1B15]/50"></div> <!-- Voile Marron à 50% -->
     </div>
 
     <!-- Contenu -->
     <div class="relative z-10 text-center px-6 max-w-5xl mx-auto mt-20">
       
-      <div class="inline-flex items-center gap-3 px-5 py-2 glass-panel rounded-full shadow-glass mb-8">
+      <div class="inline-flex items-center gap-3 px-5 py-2 bg-white/90 backdrop-blur-md rounded-full shadow-md mb-8">
         <p class="text-xs font-bold tracking-[0.2em] uppercase text-marron">Association loi 1901</p>
       </div>
       
@@ -105,11 +96,15 @@
         Chargement...
       </h1>
       
-      <!-- Phrase fondatrice -->
+      <!-- Bloc du Slogan : OPAQUE et 100% chaud -->
       <div class="max-w-3xl mx-auto mb-12">
-        <p id="hero-texte" class="text-xl md:text-2xl text-marron font-semibold leading-relaxed glass-panel p-8 rounded-3xl shadow-glass">
-          Chargement...
-        </p>
+        <div class="bg-sable p-8 md:p-10 rounded-3xl shadow-warm border border-marron/10 relative overflow-hidden">
+          <p id="hero-texte" class="text-xl md:text-2xl text-marron font-semibold leading-relaxed relative z-10">
+            Chargement...
+          </p>
+          <!-- Petite touche décorative -->
+          <div class="absolute top-0 left-0 w-full h-1 bg-or"></div>
+        </div>
       </div>
       
       <!-- Boutons -->
@@ -117,7 +112,7 @@
         <a href="#participer" class="inline-flex items-center justify-center px-8 py-4 bg-or text-marron font-bold text-lg rounded-full shadow-lg hover:scale-105 transition-all duration-300">
           Rejoindre la dynamique
         </a>
-        <a href="#vision" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-marron bg-white/90 hover:bg-white shadow-lg hover:scale-105 transition-all duration-300">
+        <a href="#vision" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-marron bg-white hover:bg-sable shadow-lg hover:scale-105 transition-all duration-300">
           Découvrir l'approche
         </a>
       </div>
@@ -141,7 +136,7 @@
       <p id="vision-texte-2">Chargement...</p>
     </div>
 
-    <div class="mt-20 p-10 bg-white rounded-3xl shadow-glass text-left relative overflow-hidden border border-marron/5">
+    <div class="mt-20 p-10 bg-white rounded-3xl shadow-warm text-left relative overflow-hidden border border-marron/5">
       <div class="absolute top-0 right-0 w-32 h-32 bg-or/10 rounded-bl-full -z-10"></div>
       <h3 class="font-serif text-3xl font-bold text-marron mb-8 text-center border-b border-marron/10 pb-4">Nos valeurs</h3>
       <ul id="liste-valeurs" class="grid md:grid-cols-2 gap-x-12 gap-y-8 relative z-10">
@@ -166,7 +161,7 @@
   <!-- CITATION -->
   <section class="py-24 relative overflow-hidden bg-sable">
     <div class="max-w-4xl mx-auto px-6">
-      <div class="bg-white p-12 md:p-16 rounded-3xl text-center shadow-glass relative overflow-hidden border border-marron/5">
+      <div class="bg-white p-12 md:p-16 rounded-3xl text-center shadow-warm relative overflow-hidden border border-marron/5">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[150px] font-serif text-marron/5 leading-none select-none pointer-events-none">"</div>
         <blockquote class="font-serif text-3xl md:text-5xl italic text-marron leading-tight mb-8 relative z-10">« Si on est dix à faire des petits pas, ça va faire un beau chemin. »</blockquote>
         <p class="text-or font-bold tracking-[0.2em] uppercase text-sm relative z-10">— Compte rendu du 3 septembre 2026</p>
@@ -198,7 +193,7 @@
     </div>
 
     <div class="relative">
-      <div class="relative bg-white p-10 rounded-3xl shadow-glass h-full flex flex-col justify-center text-center border-t-4 border-or">
+      <div class="relative bg-white p-10 rounded-3xl shadow-warm h-full flex flex-col justify-center text-center border-t-4 border-or">
         <h3 class="font-serif text-3xl font-bold text-marron mb-6">Prêt à nous rejoindre ?</h3>
         <p class="text-marron/80 font-semibold mb-10">Les modalités d'adhésion et de don sont en cours de définition par le bureau de l'association.</p>
         
@@ -282,7 +277,7 @@
         dimContainer.innerHTML = '';
         data.dimensions.forEach((dim) => {
           dimContainer.innerHTML += `
-            <div class="bg-white p-8 rounded-2xl shadow-glass border border-marron/5 hover:-translate-y-1 transition-transform duration-300">
+            <div class="bg-white p-8 rounded-2xl shadow-warm border border-marron/5 hover:-translate-y-1 transition-transform duration-300">
               <div class="w-10 h-1 bg-or mb-4"></div>
               <h3 class="text-marron font-bold text-xl mb-3">${dim.titre}</h3>
               <p class="text-marron/70 text-sm font-semibold leading-relaxed">${dim.texte}</p>
@@ -307,7 +302,7 @@
         projetsContainer.innerHTML = '';
         data.projets.forEach((projet) => {
           projetsContainer.innerHTML += `
-            <article class="group bg-white rounded-3xl shadow-glass border border-marron/5 hover:shadow-glass-hover hover:-translate-y-2 transition-all duration-300 flex flex-col overflow-hidden">
+            <article class="group bg-white rounded-3xl shadow-warm border border-marron/5 hover:shadow-warm-hover hover:-translate-y-2 transition-all duration-300 flex flex-col overflow-hidden">
               <div class="h-56 w-full overflow-hidden bg-sable">
                 <img src="${projet.image}" alt="${projet.titre}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
               </div>
