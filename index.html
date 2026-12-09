@@ -19,9 +19,9 @@
       theme: {
         extend: {
           colors: {
-            sable: '#F9F6F0',      /* Fond principal chaud */
-            marron: '#2D1B15',     /* Texte et éléments forts */
-            or: '#E8A317',         /* Accents */
+            sable: '#F9F6F0',
+            marron: '#2D1B15',
+            or: '#E8A317',
           },
           fontFamily: {
             serif: ['Playfair Display', 'serif'],
@@ -37,7 +37,6 @@
   </script>
 
   <style>
-    /* Texture de fond très légère pour les sections claires */
     body {
       background-color: #F9F6F0;
       background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
@@ -79,12 +78,11 @@
   <!-- HERO -->
   <section class="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
     
-    <!-- Image de fond haute résolution (4K) -->
+    <!-- NOUVELLE IMAGE 4K (Allée de baobabs au coucher du soleil) -->
     <div class="absolute inset-0 w-full h-full bg-marron">
-      <!-- Lien direct vers une image de baobab en haute résolution -->
-      <img id="hero-image" src="https://images.unsplash.com/photo-1543822189-2e9c197b0260?q=80&w=3840&auto=format&fit=crop" alt="Baobab Afrique" class="w-full h-full object-cover object-center">
-      <!-- Voile sombre et chaud pour faire ressortir le texte blanc -->
-      <div class="absolute inset-0 bg-gradient-to-b from-marron/60 via-black/40 to-sable"></div>
+      <img id="hero-image" src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=3840&auto=format&fit=crop" alt="Baobabs Afrique" class="w-full h-full object-cover object-center">
+      <!-- Voile sombre chaud pour faire ressortir le texte blanc -->
+      <div class="absolute inset-0 bg-gradient-to-b from-marron/70 via-marron/40 to-sable"></div>
     </div>
 
     <!-- Contenu -->
@@ -94,14 +92,13 @@
         <p class="text-xs font-bold tracking-[0.2em] uppercase text-white drop-shadow-sm">Association loi 1901</p>
       </div>
       
-      <!-- Titre -->
-      <h1 id="hero-titre" class="font-serif text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+      <h1 id="hero-titre" class="font-serif text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
         Chargement...
       </h1>
       
-      <!-- Slogan SANS FOND (Texte blanc et or avec ombre pour lisibilité) -->
+      <!-- Slogan SANS FOND (Texte blanc et or avec ombre forte pour lisibilité) -->
       <div class="max-w-4xl mx-auto mb-12">
-        <p id="hero-texte" class="text-2xl md:text-3xl text-white font-medium leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+        <p id="hero-texte" class="text-2xl md:text-3xl text-white font-medium leading-relaxed drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
           Chargement...
         </p>
       </div>
@@ -219,12 +216,10 @@
 
   <!-- SCRIPTS -->
   <script>
-    // Menu mobile
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
     if (btn && menu) { btn.addEventListener('click', () => menu.classList.toggle('hidden')); }
 
-    // Header au scroll
     const header = document.getElementById('main-header');
     const headerTitle = document.getElementById('header-title');
     
@@ -242,29 +237,25 @@
       }
     });
 
-    // Chargement du contenu depuis content.json
     fetch('content.json')
       .then(response => response.json())
       .then(data => {
         document.getElementById('titre-page').textContent = data.titre_site;
         document.getElementById('meta-description').setAttribute('content', data.description_site);
         
-        // Titre
         let titreBrut = data.hero_titre;
         let titreFormate = titreBrut.replace('qui donnent', 'qui donnent <br class="hidden md:block">');
         titreFormate = titreFormate.replace('naissance', '<span class="text-or">naissance</span>');
         document.getElementById('hero-titre').innerHTML = titreFormate;
         
-        // Phrase fondatrice (Mots en Or, texte Blanc, pas de fond)
         let texteIntro = data.hero_texte;
         texteIntro = texteIntro.replace('conviction', '<span class="text-or font-bold italic">conviction</span>');
         texteIntro = texteIntro.replace('ressources', '<span class="text-or font-bold">ressources</span>');
         texteIntro = texteIntro.replace('compétences', '<span class="text-or font-bold">compétences</span>');
-        texteIntro = texteIntro.replace('reconnues, développées et partagées', '<span class="underline decoration-or decoration-2 underline-offset-4 font-bold">reconnues, développées et partagées</span>');
+        texteIntro = texteIntro.replace('reconnues, développées et partagées', '<span class="underline decoration-or decoration-2 underline-offset-4 font-bold text-white">reconnues, développées et partagées</span>');
         
         document.getElementById('hero-texte').innerHTML = texteIntro;
         
-        // Image 4K si uploadée via CMS
         if(data.hero_image) {
           document.getElementById('hero-image').src = data.hero_image;
         }
@@ -273,7 +264,6 @@
         document.getElementById('vision-texte-1').textContent = data.vision_texte_1;
         document.getElementById('vision-texte-2').textContent = data.vision_texte_2;
 
-        // 4 Dimensions
         const dimContainer = document.getElementById('liste-dimensions');
         dimContainer.innerHTML = '';
         data.dimensions.forEach((dim) => {
@@ -286,7 +276,6 @@
           `;
         });
 
-        // Valeurs
         const valeursContainer = document.getElementById('liste-valeurs');
         valeursContainer.innerHTML = '';
         data.valeurs.forEach((val) => {
@@ -298,7 +287,6 @@
           `;
         });
 
-        // Projets
         const projetsContainer = document.getElementById('liste-projets');
         projetsContainer.innerHTML = '';
         data.projets.forEach((projet) => {
