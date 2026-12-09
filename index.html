@@ -28,7 +28,7 @@
             sans: ['Outfit', 'sans-serif'],
           },
           boxShadow: {
-            'warm': '0 10px 40px -10px rgba(45, 27, 21, 0.15)', /* Ombre chaude au lieu de grise */
+            'warm': '0 10px 40px -10px rgba(45, 27, 21, 0.15)',
             'warm-hover': '0 20px 40px -10px rgba(45, 27, 21, 0.25)',
           }
         }
@@ -37,7 +37,7 @@
   </script>
 
   <style>
-    /* Texture de fond très légère */
+    /* Texture de fond très légère pour les sections claires */
     body {
       background-color: #F9F6F0;
       background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
@@ -77,38 +77,37 @@
   </div>
 
   <!-- HERO -->
-  <section class="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-sable">
+  <section class="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
     
-    <!-- Image de fond avec un voile MARRON (pas noir) -->
-    <div class="absolute inset-0 w-full h-full">
-      <img id="hero-image" src="https://images.unsplash.com/photo-1543822189-2e9c197b0260?q=80&w=2070&auto=format&fit=crop" alt="Baobab Afrique" class="w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-[#2D1B15]/50"></div> <!-- Voile Marron à 50% -->
+    <!-- Image de fond haute résolution (4K) -->
+    <div class="absolute inset-0 w-full h-full bg-marron">
+      <!-- Lien direct vers une image de baobab en haute résolution -->
+      <img id="hero-image" src="https://images.unsplash.com/photo-1543822189-2e9c197b0260?q=80&w=3840&auto=format&fit=crop" alt="Baobab Afrique" class="w-full h-full object-cover object-center">
+      <!-- Voile sombre et chaud pour faire ressortir le texte blanc -->
+      <div class="absolute inset-0 bg-gradient-to-b from-marron/60 via-black/40 to-sable"></div>
     </div>
 
     <!-- Contenu -->
-    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto mt-20">
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto mt-10">
       
-      <div class="inline-flex items-center gap-3 px-5 py-2 bg-white/90 backdrop-blur-md rounded-full shadow-md mb-8">
-        <p class="text-xs font-bold tracking-[0.2em] uppercase text-marron">Association loi 1901</p>
+      <div class="inline-flex items-center gap-3 px-5 py-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full mb-8 shadow-sm">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-white drop-shadow-sm">Association loi 1901</p>
       </div>
       
-      <h1 id="hero-titre" class="font-serif text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-10 drop-shadow-lg">
+      <!-- Titre -->
+      <h1 id="hero-titre" class="font-serif text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
         Chargement...
       </h1>
       
-      <!-- Bloc du Slogan : OPAQUE et 100% chaud -->
-      <div class="max-w-3xl mx-auto mb-12">
-        <div class="bg-sable p-8 md:p-10 rounded-3xl shadow-warm border border-marron/10 relative overflow-hidden">
-          <p id="hero-texte" class="text-xl md:text-2xl text-marron font-semibold leading-relaxed relative z-10">
-            Chargement...
-          </p>
-          <!-- Petite touche décorative -->
-          <div class="absolute top-0 left-0 w-full h-1 bg-or"></div>
-        </div>
+      <!-- Slogan SANS FOND (Texte blanc et or avec ombre pour lisibilité) -->
+      <div class="max-w-4xl mx-auto mb-12">
+        <p id="hero-texte" class="text-2xl md:text-3xl text-white font-medium leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+          Chargement...
+        </p>
       </div>
       
       <!-- Boutons -->
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <div class="flex flex-col sm:flex-row justify-center gap-5">
         <a href="#participer" class="inline-flex items-center justify-center px-8 py-4 bg-or text-marron font-bold text-lg rounded-full shadow-lg hover:scale-105 transition-all duration-300">
           Rejoindre la dynamique
         </a>
@@ -120,7 +119,7 @@
   </section>
 
   <!-- 4 DIMENSIONS -->
-  <section class="max-w-7xl mx-auto px-6 py-24 relative z-10 -mt-10">
+  <section class="max-w-7xl mx-auto px-6 py-24 relative z-10 -mt-20">
     <div id="liste-dimensions" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Rempli par JS -->
     </div>
@@ -243,27 +242,29 @@
       }
     });
 
-    // Chargement du contenu
+    // Chargement du contenu depuis content.json
     fetch('content.json')
       .then(response => response.json())
       .then(data => {
         document.getElementById('titre-page').textContent = data.titre_site;
         document.getElementById('meta-description').setAttribute('content', data.description_site);
         
+        // Titre
         let titreBrut = data.hero_titre;
         let titreFormate = titreBrut.replace('qui donnent', 'qui donnent <br class="hidden md:block">');
         titreFormate = titreFormate.replace('naissance', '<span class="text-or">naissance</span>');
         document.getElementById('hero-titre').innerHTML = titreFormate;
         
-        // Mise en forme de la phrase fondatrice
+        // Phrase fondatrice (Mots en Or, texte Blanc, pas de fond)
         let texteIntro = data.hero_texte;
         texteIntro = texteIntro.replace('conviction', '<span class="text-or font-bold italic">conviction</span>');
         texteIntro = texteIntro.replace('ressources', '<span class="text-or font-bold">ressources</span>');
         texteIntro = texteIntro.replace('compétences', '<span class="text-or font-bold">compétences</span>');
-        texteIntro = texteIntro.replace('reconnues, développées et partagées', '<span class="underline decoration-or decoration-2 underline-offset-4 font-bold text-marron">reconnues, développées et partagées</span>');
+        texteIntro = texteIntro.replace('reconnues, développées et partagées', '<span class="underline decoration-or decoration-2 underline-offset-4 font-bold">reconnues, développées et partagées</span>');
         
         document.getElementById('hero-texte').innerHTML = texteIntro;
         
+        // Image 4K si uploadée via CMS
         if(data.hero_image) {
           document.getElementById('hero-image').src = data.hero_image;
         }
