@@ -3,17 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <title>Cœur & Conscience — Des rencontres qui donnent naissance à des projets</title>
-  <meta name="description" content="Cœur & Conscience est une association loi 1901 qui crée des espaces de rencontre, de réflexion et d'action pour favoriser l'autonomie et le discernement, en France et à l'international.">
-  
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232D1B15'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E8A317'/%3E%3C/svg%3E">
-  
-  <!-- Typographies : Montserrat (titres) & Inter (texte) -->
+
+  <!-- SEO Principal -->
+  <title>Cœur & Conscience — Association loi 1901 à Rocamadour | Rencontres, Transmission & Projets</title>
+  <meta name="description" content="Cœur & Conscience est une association loi 1901 créée à Rocamadour. Nous créons des espaces de rencontre et accompagnons des projets humains, sociaux et entrepreneuriaux en France, au Sénégal et au Togo.">
+  <meta name="keywords" content="Cœur et Conscience, association loi 1901, Rocamadour, Lot, Sénégal, Togo, solidarité internationale, autonomie, discernement, transmission, coopération">
+  <link rel="canonical" href="https://site-test-6kh.pages.dev/">
+
+  <!-- Open Graph / Réseaux sociaux -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Cœur & Conscience — Des rencontres qui donnent naissance à des projets">
+  <meta property="og:description" content="Association loi 1901 favorisant l'autonomie, le discernement et la coopération par la rencontre et l'accompagnement de projets.">
+  <meta property="og:url" content="https://site-test-6kh.pages.dev/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=1200&auto=format&fit=crop">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B1912'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E8A317'/%3E%3C/svg%3E">
+
+  <!-- Données structurées JSON-LD (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Cœur & Conscience",
+    "alternateName": "CŒUR & CONSCIENCE",
+    "foundingDate": "2026-02-01",
+    "description": "Association loi 1901 favorisant l'autonomie et le discernement par la rencontre, la transmission, l'accompagnement et la coopération.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "81 rue Lou Coustalou",
+      "postalCode": "46500",
+      "addressLocality": "Rocamadour",
+      "addressCountry": "FR"
+    },
+    "areaServed": ["France", "Sénégal", "Togo"],
+    "identifier": "RNA W463005430"
+  }
+  </script>
+
+  <!-- Typographies : Montserrat + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -21,9 +56,10 @@
         extend: {
           colors: {
             sable: '#FDFBF7',
-            sableFonce: '#F5EFE6',
-            marron: '#2D1B15',
+            sable2: '#F4ECE1',
+            marron: '#2B1912',
             marronClair: '#5C463D',
+            terre: '#B34B27',
             or: '#E8A317',
           },
           fontFamily: {
@@ -31,449 +67,730 @@
             body: ['Inter', 'sans-serif'],
           },
           boxShadow: {
-            'soft': '0 4px 24px -4px rgba(45, 27, 21, 0.08)',
-            'card': '0 12px 32px -8px rgba(45, 27, 21, 0.12)',
+            'soft': '0 4px 24px -4px rgba(43, 25, 18, 0.08)',
+            'card': '0 14px 36px -10px rgba(43, 25, 18, 0.14)',
           }
         }
       }
     }
   </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    /* Motif géométrique discret inspiré des tissus Bogolan/Wax */
+    .motif-subtil {
+      background-image: radial-gradient(rgba(232, 163, 23, 0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
 <body class="bg-sable text-marron font-body antialiased selection:bg-or selection:text-marron">
 
-  <!-- BARRE DE NAVIGATION (Propre et fixe sur fond clair) -->
-  <header class="fixed w-full top-0 z-50 bg-sable/95 backdrop-blur-md border-b border-marron/10 transition-all">
+  <!-- Lien d'évitement Accessibilité -->
+  <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-marron focus:text-white focus:px-5 focus:py-3 focus:rounded-lg focus:font-semibold">
+    Aller au contenu principal
+  </a>
+
+  <!-- BARRE DE NAVIGATION -->
+  <header id="header" class="fixed w-full top-0 z-50 bg-sable/95 backdrop-blur-md border-b border-marron/10 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#" class="flex items-center gap-3 group" aria-label="Cœur & Conscience — Accueil">
         <div class="bg-white p-1 rounded-full shadow-soft border border-marron/10 group-hover:scale-105 transition-transform">
           <img src="logo.png" alt="Logo Cœur & Conscience" class="w-12 h-12 object-contain rounded-full">
         </div>
         <div>
-          <span class="font-heading font-bold text-lg tracking-tight text-marron block leading-none">CŒUR & CONSCIENCE</span>
-          <span class="text-[10px] font-semibold tracking-widest uppercase text-marronClair/70 block mt-1">Association loi 1901</span>
+          <span class="font-heading font-extrabold text-base tracking-tight text-marron block leading-none">CŒUR & CONSCIENCE</span>
+          <span class="text-[10px] font-semibold tracking-widest uppercase text-marronClair/80 block mt-1">Rocamadour · France & International</span>
         </div>
       </a>
-      
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-marronClair">
-        <a href="#mission" class="hover:text-or transition-colors">L'association</a>
-        <a href="#projets" class="hover:text-or transition-colors">Nos initiatives</a>
-        <a href="#valeurs" class="hover:text-or transition-colors">Valeurs</a>
-        <a href="#participer" class="hover:text-or transition-colors">Participer</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-marronClair" aria-label="Navigation principale">
+        <a href="#mission" class="hover:text-terre transition-colors">L'association</a>
+        <a href="#valeurs" class="hover:text-terre transition-colors">Valeurs</a>
+        <a href="#projets" class="hover:text-terre transition-colors">Projets</a>
+        <a href="#participer" class="hover:text-terre transition-colors">Participer</a>
         <a href="#contact" class="px-5 py-2.5 bg-marron text-white rounded-lg font-semibold hover:bg-or hover:text-marron transition-colors shadow-sm">
-          Nous contacter
+          Contact & Soutien
         </a>
       </nav>
-      
-      <button id="menu-btn" class="md:hidden text-marron p-2" aria-label="Ouvrir le menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+
+      <button id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu de navigation" class="md:hidden text-marron p-2 rounded-lg hover:bg-marron/5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
       </button>
     </div>
 
     <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-marron/10 px-6 py-4 space-y-4 shadow-lg">
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-marron/10 px-6 py-4 space-y-3 shadow-lg">
       <a href="#mission" class="block font-semibold text-marron py-2 border-b border-marron/5">L'association</a>
-      <a href="#projets" class="block font-semibold text-marron py-2 border-b border-marron/5">Nos initiatives</a>
       <a href="#valeurs" class="block font-semibold text-marron py-2 border-b border-marron/5">Valeurs</a>
+      <a href="#projets" class="block font-semibold text-marron py-2 border-b border-marron/5">Projets</a>
       <a href="#participer" class="block font-semibold text-marron py-2 border-b border-marron/5">Participer</a>
-      <a href="#contact" class="block text-center bg-marron text-white font-semibold py-3 rounded-lg mt-2">Nous contacter</a>
+      <a href="#contact" class="block text-center bg-marron text-white font-semibold py-3 rounded-lg mt-2">Contact & Soutien</a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative pt-20 min-h-[85vh] flex items-center overflow-hidden">
-    <!-- Image de fond 4K -->
-    <div class="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=3840&auto=format&fit=crop" alt="Baobabs au Sénégal" class="w-full h-full object-cover object-center">
-      <!-- Voile chaud marron foncé pour une lisibilité parfaite -->
-      <div class="absolute inset-0 bg-gradient-to-r from-marron/90 via-marron/75 to-marron/40"></div>
-    </div>
+  <main id="contenu">
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-28 w-full">
-      <div class="max-w-3xl">
-        <p class="inline-flex items-center gap-2 text-or font-heading font-bold text-xs tracking-[0.2em] uppercase mb-6">
-          <span class="w-8 h-0.5 bg-or"></span>
-          Rocamadour · France & International
-        </p>
-        
-        <h1 class="font-heading font-extrabold text-white text-4xl sm:text-5xl md:text-6xl leading-[1.12] mb-8">
-          Des rencontres qui donnent <span class="text-or">naissance</span> à des projets.
-        </h1>
-        
-        <!-- Phrase fondatrice directement sur l'image, sans boîte grise -->
-        <p class="text-lg sm:text-xl md:text-2xl text-white/95 font-normal leading-relaxed mb-10 max-w-2xl drop-shadow">
-          Cœur & Conscience est née d'une <strong class="text-or font-semibold">conviction</strong> : chaque être humain possède en lui des <strong class="text-or font-semibold">ressources</strong> et des <strong class="text-or font-semibold">compétences</strong> qui ne demandent qu'à être <strong class="text-or font-semibold underline decoration-or/70 underline-offset-4">reconnues, développées et partagées</strong>.
-        </p>
-        
-        <div class="flex flex-wrap gap-4">
-          <a href="#projets" class="px-7 py-4 bg-or text-marron font-heading font-bold text-sm uppercase tracking-wider rounded-lg hover:bg-white transition-colors shadow-lg">
-            Découvrir nos initiatives
-          </a>
-          <a href="#participer" class="px-7 py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white font-heading font-bold text-sm uppercase tracking-wider rounded-lg hover:bg-white/20 transition-colors">
-            Rejoindre le mouvement
-          </a>
+    <!-- HERO SECTION -->
+    <section class="relative pt-20 min-h-[86vh] flex items-center overflow-hidden" aria-label="Présentation de Cœur & Conscience">
+      <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=2400&auto=format&fit=crop"
+             alt="Allée de baobabs majestueux au coucher du soleil en Afrique"
+             class="w-full h-full object-cover object-center" fetchpriority="high">
+        <!-- Voile dégradé chaud (marron/terre) sans gris -->
+        <div class="absolute inset-0 bg-gradient-to-r from-marron/95 via-marron/80 to-marron/35"></div>
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-sable to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-28 w-full">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-2.5 text-or font-heading font-bold text-xs tracking-[0.2em] uppercase mb-6">
+            <span class="w-8 h-0.5 bg-or" aria-hidden="true"></span>
+            Association loi 1901 · Créée en février 2026
+          </p>
+
+          <h1 class="font-heading font-extrabold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.1] mb-7">
+            Des rencontres qui donnent <span class="text-or">naissance</span> à des projets.
+          </h1>
+
+          <p class="text-lg sm:text-xl md:text-2xl text-white/95 leading-relaxed mb-9 max-w-2xl drop-shadow-sm">
+            Cœur & Conscience est née d'une <strong class="text-or font-semibold">conviction</strong> : chaque être humain possède en lui des <strong class="text-or font-semibold">ressources</strong> et des <strong class="text-or font-semibold">compétences</strong> qui ne demandent qu'à être <strong class="text-or font-semibold underline decoration-or/80 underline-offset-4">reconnues, développées et partagées</strong>.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="#projets" class="px-7 py-4 bg-or text-marron font-heading font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-white transition-all shadow-lg transform hover:-translate-y-0.5">
+              Découvrir nos initiatives
+            </a>
+            <a href="#participer" class="px-7 py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white font-heading font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-white/20 transition-all">
+              Rejoindre le mouvement
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CHIFFRES / REPÈRES CLÉS -->
-  <section class="bg-white border-b border-marron/10">
-    <div class="max-w-7xl mx-auto px-6 py-10">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:text-left">
-        <div class="border-l-2 border-or pl-4">
-          <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">2026</p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Année de création</p>
-        </div>
-        <div class="border-l-2 border-or pl-4">
-          <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">4</p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Axes d'action</p>
-        </div>
-        <div class="border-l-2 border-or pl-4">
-          <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">3</p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Territoires & liens (France, Sénégal, Togo)</p>
-        </div>
-        <div class="border-l-2 border-or pl-4">
-          <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">100%</p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Gouvernance collective en construction</p>
+    <!-- REPÈRES CLÉS (Chiffres & Ancrage) -->
+    <section class="bg-white border-y border-marron/10" aria-label="Repères clés de l'association">
+      <div class="max-w-7xl mx-auto px-6 py-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          <div class="border-l-2 border-or pl-4">
+            <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">2026</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Association déclarée le 4 février 2026</p>
+          </div>
+          <div class="border-l-2 border-or pl-4">
+            <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">4</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Axes d'action complémentaires</p>
+          </div>
+          <div class="border-l-2 border-or pl-4">
+            <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">3</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Territoires d'élan : France, Sénégal, Togo</p>
+          </div>
+          <div class="border-l-2 border-or pl-4">
+            <p class="font-heading font-extrabold text-3xl md:text-4xl text-marron">100%</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-marronClair mt-1">Bénévolat & gouvernance collective en construction</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4 DIMENSIONS / DOMAINES D'ACTION -->
-  <section id="mission" class="py-20 md:py-28 max-w-7xl mx-auto px-6">
-    <div class="max-w-3xl mb-14">
-      <p class="text-or font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Nos domaines d'action</p>
-      <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron leading-tight mb-4">
-        Quatre dimensions complémentaires pour agir et transmettre.
-      </h2>
-      <p class="text-marronClair text-lg">
-        L'association articule son action autour de la rencontre, de la transmission, de l'accompagnement et de la coopération.
-      </p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Dimension 1 -->
-      <div class="bg-white p-7 rounded-2xl shadow-soft border border-marron/5 hover:-translate-y-1 transition-transform">
-        <span class="font-heading font-extrabold text-or text-sm tracking-widest">01</span>
-        <h3 class="font-heading font-bold text-xl text-marron mt-3 mb-3">Se rencontrer</h3>
-        <p class="text-sm text-marronClair leading-relaxed">
-          Créer des espaces de dialogue, de découverte, de rencontres interculturelles et de coopération.
-        </p>
-      </div>
-      <!-- Dimension 2 -->
-      <div class="bg-white p-7 rounded-2xl shadow-soft border border-marron/5 hover:-translate-y-1 transition-transform">
-        <span class="font-heading font-extrabold text-or text-sm tracking-widest">02</span>
-        <h3 class="font-heading font-bold text-xl text-marron mt-3 mb-3">Transmettre</h3>
-        <p class="text-sm text-marronClair leading-relaxed">
-          Organiser des conférences, des ateliers, des formations et des échanges de connaissances.
-        </p>
-      </div>
-      <!-- Dimension 3 -->
-      <div class="bg-white p-7 rounded-2xl shadow-soft border border-marron/5 hover:-translate-y-1 transition-transform">
-        <span class="font-heading font-extrabold text-or text-sm tracking-widest">03</span>
-        <h3 class="font-heading font-bold text-xl text-marron mt-3 mb-3">Accompagner</h3>
-        <p class="text-sm text-marronClair leading-relaxed">
-          Soutenir l'émergence et le développement de projets favorisant l'autonomie de leurs porteurs.
-        </p>
-      </div>
-      <!-- Dimension 4 -->
-      <div class="bg-white p-7 rounded-2xl shadow-soft border border-marron/5 hover:-translate-y-1 transition-transform">
-        <span class="font-heading font-extrabold text-or text-sm tracking-widest">04</span>
-        <h3 class="font-heading font-bold text-xl text-marron mt-3 mb-3">Coopérer</h3>
-        <p class="text-sm text-marronClair leading-relaxed">
-          Mettre en relation les personnes, associations et acteurs locaux pour mutualiser les ressources.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- VISION & VALEURS -->
-  <section id="valeurs" class="bg-white py-20 md:py-28 border-y border-marron/10">
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-start">
-      
-      <div class="lg:col-span-5">
-        <p class="text-or font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Notre raison d'être</p>
-        <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron leading-tight mb-6">
-          Accompagner sans rendre dépendant.
+    <!-- 4 DIMENSIONS -->
+    <section id="mission" class="py-20 md:py-28 max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-14 reveal">
+        <p class="text-terre font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Nos domaines d'action</p>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron leading-tight mb-4">
+          Quatre dimensions pour agir et transmettre.
         </h2>
-        <div class="space-y-4 text-marronClair leading-relaxed">
-          <p>
-            Nous souhaitons créer les conditions permettant aux personnes de se rencontrer, de partager leurs connaissances et de devenir actrices de leur propre vie. Il ne s'agit pas seulement d'aider ou de financer, mais de permettre à ceux qui portent des projets de développer les moyens de les faire vivre.
-          </p>
-          <p>
-            Une dimension essentielle de Cœur & Conscience est la volonté de réconcilier ce que l'on sépare souvent : l'humain, l'entrepreneuriat, la spiritualité et l'action concrète. Cette dimension spirituelle n'est pas une appartenance religieuse, mais une manière d'être au monde.
-          </p>
-        </div>
+        <p class="text-marronClair text-lg leading-relaxed">
+          Cœur & Conscience articule son action autour de la rencontre, de la transmission, de l'accompagnement et de la coopération, en France et à l'international.
+        </p>
       </div>
 
-      <div class="lg:col-span-7 bg-sable p-8 md:p-10 rounded-2xl border border-marron/10">
-        <h3 class="font-heading font-bold text-xl text-marron mb-6 pb-4 border-b border-marron/10">
-          Nos valeurs fondamentales
-        </h3>
-        <div class="grid sm:grid-cols-2 gap-6">
-          <div class="flex gap-3">
-            <span class="text-or font-bold mt-0.5">✓</span>
-            <div>
-              <h4 class="font-heading font-bold text-sm text-marron">L'amour et l'unité</h4>
-              <p class="text-sm text-marronClair mt-1">Reconnaître la valeur de chaque personne.</p>
-            </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 01 -->
+        <article class="bg-white p-7 rounded-2xl shadow-soft border border-marron/10 hover:-translate-y-1.5 hover:shadow-card transition-all duration-300 reveal">
+          <div class="w-12 h-12 rounded-xl bg-sable2 flex items-center justify-center text-terre mb-5" aria-hidden="true">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           </div>
-          <div class="flex gap-3">
-            <span class="text-or font-bold mt-0.5">✓</span>
-            <div>
-              <h4 class="font-heading font-bold text-sm text-marron">L'autonomie et la liberté</h4>
-              <p class="text-sm text-marronClair mt-1">Encourager chacun à trouver sa propre voie.</p>
-            </div>
+          <span class="font-heading font-extrabold text-or text-xs tracking-widest">01</span>
+          <h3 class="font-heading font-bold text-xl text-marron mt-2 mb-3">Se rencontrer</h3>
+          <p class="text-sm text-marronClair leading-relaxed">
+            Créer des espaces de dialogue, de découverte, de rencontres interculturelles et de coopération.
+          </p>
+        </article>
+
+        <!-- 02 -->
+        <article class="bg-white p-7 rounded-2xl shadow-soft border border-marron/10 hover:-translate-y-1.5 hover:shadow-card transition-all duration-300 reveal">
+          <div class="w-12 h-12 rounded-xl bg-sable2 flex items-center justify-center text-terre mb-5" aria-hidden="true">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           </div>
-          <div class="flex gap-3">
-            <span class="text-or font-bold mt-0.5">✓</span>
-            <div>
-              <h4 class="font-heading font-bold text-sm text-marron">Le discernement</h4>
-              <p class="text-sm text-marronClair mt-1">Développer sa capacité à comprendre et choisir.</p>
-            </div>
+          <span class="font-heading font-extrabold text-or text-xs tracking-widest">02</span>
+          <h3 class="font-heading font-bold text-xl text-marron mt-2 mb-3">Transmettre</h3>
+          <p class="text-sm text-marronClair leading-relaxed">
+            Organiser des conférences, des ateliers, des formations et des échanges de connaissances.
+          </p>
+        </article>
+
+        <!-- 03 -->
+        <article class="bg-white p-7 rounded-2xl shadow-soft border border-marron/10 hover:-translate-y-1.5 hover:shadow-card transition-all duration-300 reveal">
+          <div class="w-12 h-12 rounded-xl bg-sable2 flex items-center justify-center text-terre mb-5" aria-hidden="true">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           </div>
-          <div class="flex gap-3">
-            <span class="text-or font-bold mt-0.5">✓</span>
-            <div>
-              <h4 class="font-heading font-bold text-sm text-marron">La coopération</h4>
-              <p class="text-sm text-marronClair mt-1">Mettre en commun compétences et ressources.</p>
-            </div>
+          <span class="font-heading font-extrabold text-or text-xs tracking-widest">03</span>
+          <h3 class="font-heading font-bold text-xl text-marron mt-2 mb-3">Accompagner</h3>
+          <p class="text-sm text-marronClair leading-relaxed">
+            Soutenir l'émergence et le développement de projets favorisant l'autonomie de leurs porteurs.
+          </p>
+        </article>
+
+        <!-- 04 -->
+        <article class="bg-white p-7 rounded-2xl shadow-soft border border-marron/10 hover:-translate-y-1.5 hover:shadow-card transition-all duration-300 reveal">
+          <div class="w-12 h-12 rounded-xl bg-sable2 flex items-center justify-center text-terre mb-5" aria-hidden="true">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          <div class="flex gap-3">
-            <span class="text-or font-bold mt-0.5">✓</span>
-            <div>
-              <h4 class="font-heading font-bold text-sm text-marron">La transmission</h4>
-              <p class="text-sm text-marronClair mt-1">Partager les savoirs pour permettre de progresser.</p>
-            </div>
-          </div>
-          <div class="flex gap-3">
-            <span class="text-or font-bold mt-0.5">✓</span>
-            <div>
-              <h4 class="font-heading font-bold text-sm text-marron">L'ouverture</h4>
-              <p class="text-sm text-marronClair mt-1">Accueillir la diversité des parcours et des cultures.</p>
-            </div>
-          </div>
-        </div>
+          <span class="font-heading font-extrabold text-or text-xs tracking-widest">04</span>
+          <h3 class="font-heading font-bold text-xl text-marron mt-2 mb-3">Coopérer</h3>
+          <p class="text-sm text-marronClair leading-relaxed">
+            Mettre en relation les personnes, associations et acteurs locaux pour mutualiser les ressources.
+          </p>
+        </article>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- PROJETS & INITIATIVES -->
-  <section id="projets" class="py-20 md:py-28 max-w-7xl mx-auto px-6">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-      <div class="max-w-2xl">
-        <p class="text-or font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Nos initiatives</p>
-        <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron leading-tight">
-          Des projets en construction.
-        </h2>
-      </div>
-      <p class="text-sm text-marronClair max-w-md border-l-2 border-or pl-4">
-        La présentation distingue les actions portées par Cœur & Conscience, les projets accompagnés et les collaborations avec nos partenaires. La plupart de ces initiatives sont en cours de réflexion ou de préparation.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      
-      <!-- Projet 1 -->
-      <article class="bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-shadow">
-        <div class="h-52 overflow-hidden bg-sableFonce">
-          <img src="https://images.unsplash.com/photo-1544531585-9847b68c8c86?q=80&w=800&auto=format&fit=crop" alt="Conférences et rencontres" class="w-full h-full object-cover">
-        </div>
-        <div class="p-7 flex flex-col flex-grow">
-          <span class="self-start text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md mb-4">
-            Programmation 2027
-          </span>
-          <h3 class="font-heading font-bold text-xl text-marron mb-2">Conférences et rencontres</h3>
-          <p class="text-xs font-semibold text-or uppercase tracking-wider mb-3">Porté par Cœur & Conscience</p>
-          <p class="text-sm text-marronClair leading-relaxed flex-grow">
-            Une programmation d'environ une conférence par trimestre. Au programme : la danse avec la compagnie Mey-Lynn.D, l'engagement humanitaire avec Une Étoile pour le Sénégal, et des sujets sociétaux.
-          </p>
-        </div>
-      </article>
-
-      <!-- Projet 2 -->
-      <article class="bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-shadow">
-        <div class="h-52 overflow-hidden bg-sableFonce">
-          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop" alt="Engagement humanitaire" class="w-full h-full object-cover">
-        </div>
-        <div class="p-7 flex flex-col flex-grow">
-          <span class="self-start text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md mb-4">
-            Événement envisagé
-          </span>
-          <h3 class="font-heading font-bold text-xl text-marron mb-2">Engagement humanitaire</h3>
-          <p class="text-xs font-semibold text-or uppercase tracking-wider mb-3">Partenariat · Une Étoile pour le Sénégal</p>
-          <p class="text-sm text-marronClair leading-relaxed flex-grow">
-            Le 6 juin 2027, à l'occasion des cinq ans de l'association partenaire, une conférence est envisagée autour de l'engagement humanitaire et de la richesse humaine qu'il procure.
-          </p>
-        </div>
-      </article>
-
-      <!-- Projet 3 -->
-      <article class="bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-shadow">
-        <div class="h-52 overflow-hidden bg-sableFonce">
-          <img src="https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?q=80&w=800&auto=format&fit=crop" alt="Projet pirogues Sénégal" class="w-full h-full object-cover">
-        </div>
-        <div class="p-7 flex flex-col flex-grow">
-          <span class="self-start text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md mb-4">
-            Collaboration
-          </span>
-          <h3 class="font-heading font-bold text-xl text-marron mb-2">Projet pirogues (Sénégal)</h3>
-          <p class="text-xs font-semibold text-or uppercase tracking-wider mb-3">Une Étoile pour le Sénégal</p>
-          <p class="text-sm text-marronClair leading-relaxed flex-grow">
-            Soutien au village de Nianing. Cœur & Conscience envisage d'accompagner une initiative d'acquisition de pirogues par la mise en relation et la mobilisation de ressources.
-          </p>
-        </div>
-      </article>
-
-      <!-- Projet 4 -->
-      <article class="bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-shadow">
-        <div class="h-52 overflow-hidden bg-sableFonce">
-          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=800&auto=format&fit=crop" alt="Tourisme solidaire et danse" class="w-full h-full object-cover">
-        </div>
-        <div class="p-7 flex flex-col flex-grow">
-          <span class="self-start text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md mb-4">
-            À l'étude
-          </span>
-          <h3 class="font-heading font-bold text-xl text-marron mb-2">Tourisme solidaire et danse</h3>
-          <p class="text-xs font-semibold text-or uppercase tracking-wider mb-3">Porté par Hervé</p>
-          <p class="text-sm text-marronClair leading-relaxed flex-grow">
-            Développer des expériences de tourisme solidaire en Afrique, reposant sur la rencontre, la découverte de la danse traditionnelle et contemporaine, et les échanges interculturels.
-          </p>
-        </div>
-      </article>
-
-      <!-- Projet 5 -->
-      <article class="bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-shadow">
-        <div class="h-52 overflow-hidden bg-sableFonce">
-          <img src="https://images.unsplash.com/photo-1538300342682-cf57afb97285?q=80&w=800&auto=format&fit=crop" alt="Eau et Éducation" class="w-full h-full object-cover">
-        </div>
-        <div class="p-7 flex flex-col flex-grow">
-          <span class="self-start text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md mb-4">
-            En développement
-          </span>
-          <h3 class="font-heading font-bold text-xl text-marron mb-2">Eau & Éducation</h3>
-          <p class="text-xs font-semibold text-or uppercase tracking-wider mb-3">L'Équilibre sur toute la ligne</p>
-          <p class="text-sm text-marronClair leading-relaxed flex-grow">
-            Un concept pédagogique associant une conférence et un jeu pour sensibiliser à la préservation de l'eau et au discernement. <em class="block mt-2 text-xs">(Activité indépendante distincte de l'association).</em>
-          </p>
-        </div>
-      </article>
-
-      <!-- Projet 6 -->
-      <article class="bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-shadow">
-        <div class="h-52 overflow-hidden bg-sableFonce">
-          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" alt="Boulangerie Togo" class="w-full h-full object-cover">
-        </div>
-        <div class="p-7 flex flex-col flex-grow">
-          <span class="self-start text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md mb-4">
-            En réflexion
-          </span>
-          <h3 class="font-heading font-bold text-xl text-marron mb-2">Boulangerie et transmission au Togo</h3>
-          <p class="text-xs font-semibold text-or uppercase tracking-wider mb-3">Porté par Hervé</p>
-          <p class="text-sm text-marronClair leading-relaxed flex-grow">
-            Réflexion autour d'un projet de transmission entrepreneuriale et de développement local au Togo.
-          </p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- CITATION -->
-  <section class="bg-marron text-white py-16 md:py-20">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <p class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl leading-snug mb-6">
-        « Si on est dix à faire des petits pas, ça va faire un beau chemin. »
-      </p>
-      <p class="text-or font-heading font-bold text-xs uppercase tracking-[0.2em]">
-        — Extrait du compte rendu de la rencontre du 3 septembre 2026
-      </p>
-    </div>
-  </section>
-
-  <!-- PARTICIPER & CONTACT -->
-  <section id="participer" class="py-20 md:py-28 max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12">
-    <div class="lg:col-span-7">
-      <p class="text-or font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Rejoindre le mouvement</p>
-      <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron mb-6">
-        Chacun peut contribuer à sa manière.
-      </h2>
-      <p class="text-marronClair text-lg mb-8 leading-relaxed">
-        Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez nous rejoindre selon vos envies, vos compétences et vos disponibilités.
-      </p>
-      
-      <div class="space-y-4">
-        <div class="bg-white p-5 rounded-xl border border-marron/10 shadow-soft flex items-start gap-4">
-          <span class="font-heading font-bold text-or text-lg">01</span>
-          <div>
-            <h3 class="font-heading font-bold text-marron">Devenir membre</h3>
-            <p class="text-sm text-marronClair mt-1">Soutenir l'association et participer aux assemblées générales.</p>
+    <!-- VISION & VALEURS -->
+    <section id="valeurs" class="bg-white py-20 md:py-28 border-y border-marron/10">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 reveal">
+          <p class="text-terre font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Notre raison d'être</p>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron leading-tight mb-6">
+            Accompagner sans rendre dépendant.
+          </h2>
+          <div class="space-y-4 text-marronClair leading-relaxed">
+            <p>
+              Nous souhaitons créer les conditions permettant aux personnes de se rencontrer, de partager leurs connaissances et de devenir actrices de leur propre vie. Il ne s'agit pas seulement d'aider ou de financer, mais de permettre à ceux qui portent des projets de développer les moyens de les faire vivre.
+            </p>
+            <p>
+              Une dimension essentielle de Cœur & Conscience est la volonté de réconcilier ce que l'on sépare souvent : l'humain, l'entrepreneuriat, la spiritualité et l'action concrète. Cette dimension spirituelle n'est pas une appartenance religieuse, mais une manière d'être au monde.
+            </p>
+          </div>
+          <div class="mt-8 p-4 rounded-xl bg-sable border border-marron/10 text-sm text-marronClair">
+            <strong class="text-marron">Notre approche :</strong> privilégier les rencontres, les expériences et l'action plutôt que les structures complexes, dans un esprit de simplicité et de confiance.
           </div>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-marron/10 shadow-soft flex items-start gap-4">
-          <span class="font-heading font-bold text-or text-lg">02</span>
-          <div>
-            <h3 class="font-heading font-bold text-marron">Rejoindre le cercle de réflexion et d'action</h3>
-            <p class="text-sm text-marronClair mt-1">Contribuer activement aux orientations et à la construction des projets.</p>
-          </div>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-marron/10 shadow-soft flex items-start gap-4">
-          <span class="font-heading font-bold text-or text-lg">03</span>
-          <div>
-            <h3 class="font-heading font-bold text-marron">Proposer ou soutenir un projet</h3>
-            <p class="text-sm text-marronClair mt-1">Présenter une initiative à vocation humaine, sociale ou entrepreneuriale, ou apporter vos compétences et votre réseau.</p>
+
+        <div class="lg:col-span-7 bg-sable p-8 md:p-10 rounded-2xl border border-marron/10 reveal">
+          <h3 class="font-heading font-bold text-xl text-marron mb-6 pb-4 border-b border-marron/10">
+            Nos valeurs fondamentales
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="flex gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-or/20 text-terre flex items-center justify-center shrink-0 font-bold text-sm" aria-hidden="true">♥</span>
+              <div>
+                <h4 class="font-heading font-bold text-sm text-marron">L'amour et l'unité</h4>
+                <p class="text-sm text-marronClair mt-1">Reconnaître la valeur de chaque personne.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-or/20 text-terre flex items-center justify-center shrink-0 font-bold text-sm" aria-hidden="true">✦</span>
+              <div>
+                <h4 class="font-heading font-bold text-sm text-marron">L'autonomie et la liberté</h4>
+                <p class="text-sm text-marronClair mt-1">Encourager chacun à trouver sa propre voie.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-or/20 text-terre flex items-center justify-center shrink-0 font-bold text-sm" aria-hidden="true">◎</span>
+              <div>
+                <h4 class="font-heading font-bold text-sm text-marron">Le discernement</h4>
+                <p class="text-sm text-marronClair mt-1">Développer sa capacité à comprendre et choisir.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-or/20 text-terre flex items-center justify-center shrink-0 font-bold text-sm" aria-hidden="true">⇄</span>
+              <div>
+                <h4 class="font-heading font-bold text-sm text-marron">La coopération</h4>
+                <p class="text-sm text-marronClair mt-1">Mettre en commun compétences et ressources.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-or/20 text-terre flex items-center justify-center shrink-0 font-bold text-sm" aria-hidden="true">↗</span>
+              <div>
+                <h4 class="font-heading font-bold text-sm text-marron">La transmission</h4>
+                <p class="text-sm text-marronClair mt-1">Partager les savoirs pour permettre de progresser.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-or/20 text-terre flex items-center justify-center shrink-0 font-bold text-sm" aria-hidden="true">✧</span>
+              <div>
+                <h4 class="font-heading font-bold text-sm text-marron">L'ouverture</h4>
+                <p class="text-sm text-marronClair mt-1">Accueillir la diversité des parcours et des cultures.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Carte de contact -->
-    <div class="lg:col-span-5">
-      <div class="bg-white p-8 md:p-10 rounded-2xl shadow-card border border-marron/10 border-t-4 border-t-or h-full flex flex-col justify-between">
-        <div>
-          <h3 class="font-heading font-bold text-2xl text-marron mb-4">Prendre contact</h3>
-          <p class="text-sm text-marronClair leading-relaxed mb-6">
-            Les modalités d'adhésion et de don sont en cours de définition par le bureau de l'association. Pour toute question ou proposition de collaboration, écrivez-nous.
+    <!-- PROJETS & INITIATIVES (Avec filtres interactifs) -->
+    <section id="projets" class="py-20 md:py-28 max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div class="max-w-2xl reveal">
+          <p class="text-terre font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Nos initiatives</p>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron leading-tight">
+            Des projets en construction.
+          </h2>
+        </div>
+        <p class="text-sm text-marronClair max-w-md border-l-2 border-or pl-4 reveal">
+          Nous distinguons clairement les actions portées par Cœur & Conscience, les projets accompagnés et les collaborations avec nos partenaires. La plupart sont en cours de réflexion ou de préparation.
+        </p>
+      </div>
+
+      <!-- Boutons de filtre -->
+      <div class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Filtrer les projets">
+        <button class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-marron text-white transition-colors" data-filter="all">Tous les projets (8)</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-marron/15 text-marron hover:border-marron transition-colors" data-filter="cc">Portés par C&C</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-marron/15 text-marron hover:border-marron transition-colors" data-filter="partenaires">Partenaires & Territoires</button>
+      </div>
+
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Projet 1 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="cc">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1544531585-9847b68c8c86?q=80&w=800&auto=format&fit=crop" alt="Conférence et rencontres collectives" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">Programmation 2027</span>
+              <span class="text-[11px] font-semibold text-terre">Porté par C&C</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">Conférences et rencontres 2027</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Une programmation d'environ une conférence par trimestre. Au programme : la danse et l'expression avec la compagnie Mey-Lynn.D, l'engagement humanitaire, et des sujets sociétaux (éducation, environnement).
+            </p>
+          </div>
+        </article>
+
+        <!-- Projet 2 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop" alt="Engagement humanitaire et solidarité" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">Événement envisagé</span>
+              <span class="text-[11px] font-semibold text-terre">Une Étoile pour le Sénégal</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">Engagement humanitaire</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Le 6 juin 2027, à l'occasion des cinq ans de l'association partenaire et du tirage de sa tombola, une conférence est envisagée autour de l'engagement humanitaire et de la richesse humaine qu'il procure.
+            </p>
+          </div>
+        </article>
+
+        <!-- Projet 3 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?q=80&w=800&auto=format&fit=crop" alt="Pirogues traditionnelles au Sénégal" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">Collaboration à préciser</span>
+              <span class="text-[11px] font-semibold text-terre">Une Étoile pour le Sénégal</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">Projet pirogues (Sénégal)</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Soutien aux familles du village de Nianing. Cœur & Conscience envisage d'accompagner une initiative d'acquisition de pirogues par la mise en relation et la mobilisation de ressources.
+            </p>
+          </div>
+        </article>
+
+        <!-- Projet 4 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=800&auto=format&fit=crop" alt="Rencontre interculturelle et danse" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">À l'étude</span>
+              <span class="text-[11px] font-semibold text-terre">Porté par Hervé</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">Tourisme solidaire et danse</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Développer des expériences de tourisme solidaire en Afrique, reposant sur la rencontre avec les populations, la découverte de la danse traditionnelle et contemporaine, et les échanges interculturels.
+            </p>
+          </div>
+        </article>
+
+        <!-- Projet 5 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1538300342682-cf57afb97285?q=80&w=800&auto=format&fit=crop" alt="Eau et sensibilisation à l'éducation" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">En développement</span>
+              <span class="text-[11px] font-semibold text-terre">L'Équilibre sur toute la ligne*</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">Eau & Éducation</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Un concept pédagogique associant une conférence et un jeu pour sensibiliser à la préservation de l'eau et au discernement.
+              <span class="block mt-2 text-xs italic text-marronClair/80">*Activité indépendante d'Angélique Lesage, distincte de l'association.</span>
+            </p>
+          </div>
+        </article>
+
+        <!-- Projet 6 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" alt="Transmission entrepreneuriale et boulangerie au Togo" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">En réflexion</span>
+              <span class="text-[11px] font-semibold text-terre">Hervé / Divine Perruche</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">Boulangerie & Rentrée scolaire au Togo</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Réflexion autour d'un projet de transmission entrepreneuriale et de développement local au Togo, ainsi que sur les modalités de soutien à une initiative de rentrée scolaire.
+            </p>
+          </div>
+        </article>
+
+        <!-- Projet 7 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=800&auto=format&fit=crop" alt="Coopération territoriale et résilience" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">Rôle à définir</span>
+              <span class="text-[11px] font-semibold text-terre">L'Oasis du Causse</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">CultuRisque du Causse</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Démarche préparatoire visant à renforcer la capacité d'un territoire (Alvignac et Gramat) à identifier ses ressources et à coopérer face aux difficultés.
+            </p>
+          </div>
+        </article>
+
+        <!-- Projet 8 -->
+        <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
+          <div class="h-52 overflow-hidden bg-sable2">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" alt="Transition écologique et seconde vie" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-7 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-heading font-bold uppercase tracking-wider bg-or/20 text-marron px-3 py-1 rounded-md">Participation envisagée</span>
+              <span class="text-[11px] font-semibold text-terre">L'Oasis du Causse</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-marron mb-2">Donner une seconde vie</h3>
+            <p class="text-sm text-marronClair leading-relaxed flex-grow">
+              Cœur & Conscience pourrait intervenir à travers des conférences de sensibilisation sur la consommation responsable et la transition écologique (sous réserve de validation et financement).
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CITATION -->
+    <section class="bg-marron text-white py-16 md:py-20 relative overflow-hidden" aria-label="Citation du collectif">
+      <div class="absolute inset-0 motif-subtil opacity-40 pointer-events-none" aria-hidden="true"></div>
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <p class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl leading-snug mb-6">
+          « Si on est dix à faire des petits pas, ça va faire un beau chemin. »
+        </p>
+        <p class="text-or font-heading font-bold text-xs uppercase tracking-[0.2em]">
+          — Extrait du compte rendu de la rencontre du 3 septembre 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- PARTICIPER & CONTACT -->
+    <section id="participer" class="py-20 md:py-28 max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6">
+          <p class="text-terre font-heading font-bold text-xs tracking-[0.2em] uppercase mb-3">Rejoindre le mouvement</p>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl text-marron mb-6">
+            Chacun peut contribuer à sa manière.
+          </h2>
+          <p class="text-marronClair text-lg mb-8 leading-relaxed">
+            Cœur & Conscience ne propose pas une forme unique d'engagement. Vous pouvez nous rejoindre selon vos envies, vos compétences et vos disponibilités.
           </p>
-          <div class="bg-sable p-4 rounded-xl border border-marron/10 text-sm space-y-2 mb-6">
-            <p><strong class="text-marron">Présidente :</strong> Angélique Lesage</p>
-            <p><strong class="text-marron">Secrétaire :</strong> Florian Fondernier</p>
-            <p><strong class="text-marron">Siège :</strong> 81 rue Lou Coustalou, 46500 Rocamadour</p>
+
+          <div class="space-y-4">
+            <div class="bg-white p-5 rounded-xl border border-marron/10 shadow-soft flex items-start gap-4">
+              <span class="font-heading font-bold text-or text-lg">01</span>
+              <div>
+                <h3 class="font-heading font-bold text-marron">Devenir membre</h3>
+                <p class="text-sm text-marronClair mt-1">Soutenir l'association et participer aux assemblées générales.</p>
+              </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-marron/10 shadow-soft flex items-start gap-4">
+              <span class="font-heading font-bold text-or text-lg">02</span>
+              <div>
+                <h3 class="font-heading font-bold text-marron">Rejoindre le cercle de réflexion et d'action</h3>
+                <p class="text-sm text-marronClair mt-1">Contribuer activement aux orientations et à la construction des projets.</p>
+              </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-marron/10 shadow-soft flex items-start gap-4">
+              <span class="font-heading font-bold text-or text-lg">03</span>
+              <div>
+                <h3 class="font-heading font-bold text-marron">Proposer, contribuer ou devenir partenaire</h3>
+                <p class="text-sm text-marronClair mt-1">Présenter une initiative, apporter vos compétences ou construire des collaborations.</p>
+              </div>
+            </div>
           </div>
         </div>
-        <a href="mailto:contact@coeur-et-conscience.org" class="block w-full text-center bg-marron text-white font-heading font-bold text-sm uppercase tracking-wider py-4 rounded-xl hover:bg-or hover:text-marron transition-colors">
-          Nous envoyer un message
-        </a>
+
+        <!-- FORMULAIRE DE CONTACT -->
+        <div id="contact" class="lg:col-span-6 bg-white p-8 md:p-10 rounded-2xl shadow-card border border-marron/10 border-t-4 border-t-or">
+          <h3 class="font-heading font-bold text-2xl text-marron mb-2">Prendre contact</h3>
+          <p class="text-sm text-marronClair mb-6">
+            Une question, une envie de contribuer ou de proposer un projet ? Écrivez-nous via ce formulaire.
+          </p>
+
+          <form id="contact-form" class="space-y-4" novalidate>
+            <!-- Champ anti-spam caché -->
+            <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nom" class="block text-xs font-bold uppercase tracking-wider text-marron mb-1.5">Nom & prénom *</label>
+                <input type="text" id="nom" name="nom" required
+                       class="w-full px-4 py-3 rounded-xl border border-marron/15 bg-sable focus:bg-white focus:outline-none focus:ring-2 focus:ring-or text-sm"
+                       placeholder="Votre nom">
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-marron mb-1.5">Adresse e-mail *</label>
+                <input type="email" id="email" name="email" required
+                       class="w-full px-4 py-3 rounded-xl border border-marron/15 bg-sable focus:bg-white focus:outline-none focus:ring-2 focus:ring-or text-sm"
+                       placeholder="vous@exemple.fr">
+              </div>
+            </div>
+
+            <div>
+              <label for="sujet" class="block text-xs font-bold uppercase tracking-wider text-marron mb-1.5">Votre démarche</label>
+              <select id="sujet" name="sujet"
+                      class="w-full px-4 py-3 rounded-xl border border-marron/15 bg-sable focus:bg-white focus:outline-none focus:ring-2 focus:ring-or text-sm">
+                <option>Prendre contact / Poser une question</option>
+                <option>Adhérer à l'association</option>
+                <option>Rejoindre le cercle de réflexion</option>
+                <option>Proposer ou soutenir un projet</option>
+                <option>Devenir partenaire</option>
+                <option>Soutenir financièrement / matériellement</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-bold uppercase tracking-wider text-marron mb-1.5">Message *</label>
+              <textarea id="message" name="message" rows="4" required
+                        class="w-full px-4 py-3 rounded-xl border border-marron/15 bg-sable focus:bg-white focus:outline-none focus:ring-2 focus:ring-or text-sm"
+                        placeholder="Décrivez votre demande ou votre projet..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-marron text-white font-heading font-bold text-sm uppercase tracking-wider py-4 rounded-xl hover:bg-or hover:text-marron transition-colors shadow-md">
+              Envoyer le message
+            </button>
+
+            <p id="form-feedback" class="hidden text-sm p-3.5 rounded-xl bg-or/20 text-marron font-medium" role="status"></p>
+          </form>
+
+          <!-- Coordonnées & infos légales -->
+          <div class="mt-8 pt-6 border-t border-marron/10 text-xs text-marronClair space-y-1.5">
+            <p><strong class="text-marron">Bureau actuel :</strong> Angélique Lesage (Présidente), Florian Fondernier (Secrétaire).</p>
+            <p><strong class="text-marron">Siège social :</strong> 81 rue Lou Coustalou, 46500 Rocamadour · RNA : W463005430.</p>
+            <p class="italic pt-1">
+              Note : Les modalités pratiques d'adhésion et de don sont en cours de définition. L'association étant en cours de structuration, aucune promesse de réduction fiscale n'est affichée à ce stade.
+            </p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
-  <footer id="contact" class="bg-white border-t border-marron/10 py-12">
+  <footer class="bg-white border-t border-marron/10 py-12">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
       <div class="flex items-center gap-3">
         <img src="logo.png" alt="Logo Cœur & Conscience" class="w-10 h-10 object-contain rounded-full border border-marron/10">
         <div>
-          <span class="font-heading font-bold text-marron text-sm block">CŒUR & CONSCIENCE</span>
-          <span class="text-xs text-marronClair">Association loi 1901 · RNA : W463005430</span>
+          <span class="font-heading font-extrabold text-marron text-sm block">CŒUR & CONSCIENCE</span>
+          <span class="text-xs text-marronClair">Association loi 1901 · RNA W463005430</span>
         </div>
       </div>
+
+      <div class="flex flex-wrap gap-5 text-xs font-semibold text-marronClair">
+        <button onclick="openModal('modal-mentions')" class="hover:text-terre underline underline-offset-4">Mentions légales</button>
+        <button onclick="openModal('modal-confidentialite')" class="hover:text-terre underline underline-offset-4">Confidentialité</button>
+        <a href="#contenu" class="hover:text-terre">Haut de page ↑</a>
+      </div>
+
       <div class="text-xs text-marronClair text-center md:text-right">
-        <p>© 2026 Cœur & Conscience. Tous droits réservés.</p>
-        <p class="mt-1">81 rue Lou Coustalou, 46500 Rocamadour, France</p>
+        <p>© 2026 Cœur & Conscience.</p>
       </div>
     </div>
   </footer>
 
-  <!-- SCRIPT MENU MOBILE -->
+  <!-- MODALE : MENTIONS LÉGALES -->
+  <div id="modal-mentions" class="fixed inset-0 z-[90] hidden items-center justify-center bg-marron/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="titre-mentions">
+    <div class="bg-white max-w-2xl w-full rounded-2xl shadow-2xl p-7 md:p-9 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-marron/10 mb-5">
+        <h3 id="titre-mentions" class="font-heading font-bold text-xl text-marron">Mentions légales</h3>
+        <button onclick="closeModal('modal-mentions')" class="text-marronClair hover:text-marron p-1" aria-label="Fermer">✕</button>
+      </div>
+      <div class="space-y-4 text-sm text-marronClair leading-relaxed">
+        <p><strong class="text-marron">Éditeur du site :</strong> Association CŒUR & CONSCIENCE, association régie par la loi du 1er juillet 1901, déclarée le 4 février 2026 (JOAFE du 10 février 2026), RNA W463005430.</p>
+        <p><strong class="text-marron">Siège social :</strong> 81 rue Lou Coustalou, 46500 Rocamadour, France.</p>
+        <p><strong class="text-marron">Responsables :</strong> Angélique Lesage (Présidente) et Florian Fondernier (Secrétaire).</p>
+        <p><strong class="text-marron">Hébergement :</strong> Cloudflare Pages (Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis).</p>
+        <p><strong class="text-marron">Propriété intellectuelle :</strong> L'ensemble des contenus (textes, logo, illustrations) appartient à Cœur & Conscience ou est utilisé avec autorisation. Les photographies de paysage provisoires proviennent de banques libres de droits (Unsplash).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE : POLITIQUE DE CONFIDENTIALITÉ -->
+  <div id="modal-confidentialite" class="fixed inset-0 z-[90] hidden items-center justify-center bg-marron/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="titre-confidentialite">
+    <div class="bg-white max-w-2xl w-full rounded-2xl shadow-2xl p-7 md:p-9 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-marron/10 mb-5">
+        <h3 id="titre-confidentialite" class="font-heading font-bold text-xl text-marron">Politique de confidentialité</h3>
+        <button onclick="closeModal('modal-confidentialite')" class="text-marronClair hover:text-marron p-1" aria-label="Fermer">✕</button>
+      </div>
+      <div class="space-y-4 text-sm text-marronClair leading-relaxed">
+        <p><strong class="text-marron">Aucun cookie ni traceur :</strong> Ce site ne dépose aucun cookie publicitaire ni outil de suivi analytique (pas de Google Analytics).</p>
+        <p><strong class="text-marron">Données du formulaire :</strong> Les informations saisies dans le formulaire de contact (nom, e-mail, message) sont utilisées uniquement pour répondre à votre demande. Elles ne sont ni vendues ni cédées à des tiers.</p>
+        <p><strong class="text-marron">Vos droits :</strong> Conformément au RGPD, vous pouvez demander la rectification ou la suppression de vos échanges en écrivant à l'association.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
   <script>
-    const btn = document.getElementById('menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    if (btn && menu) {
-      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    // 1. Menu Mobile accessible
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
     }
+
+    // 2. Filtres interactifs sur les projets
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-marron', 'text-white');
+          b.classList.add('bg-white', 'border', 'border-marron/15', 'text-marron');
+        });
+        btn.classList.remove('bg-white', 'border', 'border-marron/15', 'text-marron');
+        btn.classList.add('bg-marron', 'text-white');
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Animations douces à l'apparition (IntersectionObserver)
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('visible'));
+    }
+
+    // 4. Formulaire de contact (Validation + Mailto de secours)
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nom = form.nom.value.trim();
+        const email = form.email.value.trim();
+        const sujet = form.sujet.value;
+        const message = form.message.value.trim();
+
+        if (!nom || !email || !message) {
+          feedback.textContent = "Merci de remplir tous les champs obligatoires (*).";
+          feedback.classList.remove('hidden');
+          return;
+        }
+
+        // Préparation d'un email pré-rempli vers l'adresse de contact
+        const destinataire = "contact@coeur-et-conscience.org";
+        const corps = encodeURIComponent(`Nom : ${nom}\nEmail : ${email}\nDémarche : ${sujet}\n\nMessage :\n${message}`);
+        const lienMailto = `mailto:${destinataire}?subject=${encodeURIComponent(sujet)}&body=${corps}`;
+
+        feedback.innerHTML = `Merci ${nom} ! Votre message est prêt. <a href="${lienMailto}" class="underline font-bold text-terre">Cliquez ici pour l'envoyer depuis votre messagerie</a> (ou écrivez directement à contact@coeur-et-conscience.org).`;
+        feedback.classList.remove('hidden');
+        window.location.href = lienMailto;
+      });
+    }
+
+    // 5. Modales légales
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[role="dialog"]').forEach(m => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.body.style.overflow = '';
+      }
+    });
   </script>
 </body>
 </html>
