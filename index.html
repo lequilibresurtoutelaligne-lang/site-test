@@ -16,7 +16,7 @@
   <meta property="og:title" content="Cœur & Conscience — Des rencontres qui donnent naissance à des projets">
   <meta property="og:description" content="Association loi 1901 favorisant l'autonomie, le discernement et la coopération par la rencontre et l'accompagnement de projets.">
   <meta property="og:url" content="https://site-test-6kh.pages.dev/">
-  <meta property="og:image" content="https://images.pexels.com/photos/39000675/pexels-photo-39000675.jpeg?auto=compress&cs=tinysrgb&w=1200">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1200&auto=format&fit=crop">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicon -->
@@ -81,7 +81,6 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
-    /* Motif géométrique discret inspiré des tissus Bogolan/Wax */
     .motif-subtil {
       background-image: radial-gradient(rgba(232, 163, 23, 0.18) 1px, transparent 1px);
       background-size: 24px 24px;
@@ -146,15 +145,14 @@
 
   <main id="contenu">
 
-    <!-- HERO SECTION AVEC NOUVELLE IMAGE COUCHER DE SOLEIL -->
-    <section class="relative pt-20 min-h-[86vh] flex items-center overflow-hidden" aria-label="Présentation de Cœur & Conscience">
+    <!-- HERO SECTION CORRIGÉE (Sans voile blanc, paysage net) -->
+    <section class="relative pt-20 min-h-[85vh] flex items-center overflow-hidden bg-marron" aria-label="Présentation de Cœur & Conscience">
       <div class="absolute inset-0 z-0">
-        <img src="https://images.pexels.com/photos/39000675/pexels-photo-39000675.jpeg?auto=compress&cs=tinysrgb&w=2400"
-             alt="Coucher de soleil spectaculaire sur la savane africaine"
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2400&auto=format&fit=crop"
+             alt="Savane africaine au coucher du soleil avec un arbre solitaire"
              class="w-full h-full object-cover object-center" fetchpriority="high">
-        <!-- Voile dégradé chaud (marron/terre) pour une lisibilité parfaite -->
-        <div class="absolute inset-0 bg-gradient-to-r from-marron/95 via-marron/75 to-marron/25"></div>
-        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-sable to-transparent"></div>
+        <!-- Voile chaud uniquement à gauche pour la lisibilité, sans bande blanche en bas -->
+        <div class="absolute inset-0 bg-gradient-to-r from-marron/95 via-marron/75 to-marron/20"></div>
       </div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-28 w-full">
@@ -164,11 +162,11 @@
             Association loi 1901 · Créée en février 2026
           </p>
 
-          <h1 class="font-heading font-extrabold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.1] mb-7">
+          <h1 class="font-heading font-extrabold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.1] mb-7 drop-shadow-md">
             Des rencontres qui donnent <span class="text-or">naissance</span> à des projets.
           </h1>
 
-          <p class="text-lg sm:text-xl md:text-2xl text-white/95 leading-relaxed mb-9 max-w-2xl drop-shadow-sm">
+          <p class="text-lg sm:text-xl md:text-2xl text-white/95 leading-relaxed mb-9 max-w-2xl drop-shadow">
             Cœur & Conscience est née d'une <strong class="text-or font-semibold">conviction</strong> : chaque être humain possède en lui des <strong class="text-or font-semibold">ressources</strong> et des <strong class="text-or font-semibold">compétences</strong> qui ne demandent qu'à être <strong class="text-or font-semibold underline decoration-or/80 underline-offset-4">reconnues, développées et partagées</strong>.
           </p>
 
@@ -176,7 +174,7 @@
             <a href="#projets" class="px-7 py-4 bg-or text-marron font-heading font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-white transition-all shadow-lg transform hover:-translate-y-0.5">
               Découvrir nos initiatives
             </a>
-            <a href="#participer" class="px-7 py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white font-heading font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-white/20 transition-all">
+            <a href="#participer" class="px-7 py-4 bg-white/15 backdrop-blur-sm border border-white/40 text-white font-heading font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-white/25 transition-all">
               Rejoindre le mouvement
             </a>
           </div>
@@ -185,7 +183,7 @@
     </section>
 
     <!-- REPÈRES CLÉS -->
-    <section class="bg-white border-y border-marron/10" aria-label="Repères clés de l'association">
+    <section class="bg-white border-b border-marron/10" aria-label="Repères clés de l'association">
       <div class="max-w-7xl mx-auto px-6 py-10">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           <div class="border-l-2 border-or pl-4">
@@ -354,7 +352,6 @@
         </p>
       </div>
 
-      <!-- Boutons de filtre -->
       <div class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Filtrer les projets">
         <button class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-marron text-white transition-colors" data-filter="all">Tous les projets (8)</button>
         <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-marron/15 text-marron hover:border-marron transition-colors" data-filter="cc">Portés par C&C</button>
@@ -362,7 +359,6 @@
       </div>
 
       <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Projet 1 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="cc">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1544531585-9847b68c8c86?q=80&w=800&auto=format&fit=crop" alt="Conférence et rencontres collectives" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -379,7 +375,6 @@
           </div>
         </article>
 
-        <!-- Projet 2 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop" alt="Engagement humanitaire et solidarité" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -396,7 +391,6 @@
           </div>
         </article>
 
-        <!-- Projet 3 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?q=80&w=800&auto=format&fit=crop" alt="Pirogues traditionnelles au Sénégal" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -413,7 +407,6 @@
           </div>
         </article>
 
-        <!-- Projet 4 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=800&auto=format&fit=crop" alt="Rencontre interculturelle et danse" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -430,7 +423,6 @@
           </div>
         </article>
 
-        <!-- Projet 5 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1538300342682-cf57afb97285?q=80&w=800&auto=format&fit=crop" alt="Eau et sensibilisation à l'éducation" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -448,7 +440,6 @@
           </div>
         </article>
 
-        <!-- Projet 6 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" alt="Transmission entrepreneuriale et boulangerie au Togo" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -465,7 +456,6 @@
           </div>
         </article>
 
-        <!-- Projet 7 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=800&auto=format&fit=crop" alt="Coopération territoriale et résilience" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -482,7 +472,6 @@
           </div>
         </article>
 
-        <!-- Projet 8 -->
         <article class="project-card bg-white rounded-2xl shadow-soft border border-marron/10 overflow-hidden flex flex-col hover:shadow-card transition-all duration-300" data-category="partenaires">
           <div class="h-52 overflow-hidden bg-sable2">
             <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" alt="Transition écologique et seconde vie" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
@@ -551,7 +540,6 @@
           </div>
         </div>
 
-        <!-- FORMULAIRE DE CONTACT -->
         <div id="contact" class="lg:col-span-6 bg-white p-8 md:p-10 rounded-2xl shadow-card border border-marron/10 border-t-4 border-t-or">
           <h3 class="font-heading font-bold text-2xl text-marron mb-2">Prendre contact</h3>
           <p class="text-sm text-marronClair mb-6">
@@ -651,7 +639,7 @@
         <p><strong class="text-marron">Siège social :</strong> 81 rue Lou Coustalou, 46500 Rocamadour, France.</p>
         <p><strong class="text-marron">Responsables :</strong> Angélique Lesage (Présidente) et Florian Fondernier (Secrétaire).</p>
         <p><strong class="text-marron">Hébergement :</strong> Cloudflare Pages (Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis).</p>
-        <p><strong class="text-marron">Propriété intellectuelle :</strong> L'ensemble des contenus (textes, logo, illustrations) appartient à Cœur & Conscience ou est utilisé avec autorisation. Les photographies provisoires proviennent de banques libres de droits (Unsplash / Pexels).</p>
+        <p><strong class="text-marron">Propriété intellectuelle :</strong> L'ensemble des contenus (textes, logo, illustrations) appartient à Cœur & Conscience ou est utilisé avec autorisation. Les photographies provisoires proviennent de banques libres de droits (Unsplash).</p>
       </div>
     </div>
   </div>
@@ -673,7 +661,6 @@
 
   <!-- SCRIPTS -->
   <script>
-    // 1. Menu Mobile accessible
     const menuBtn = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (menuBtn && mobileMenu) {
@@ -690,7 +677,6 @@
       });
     }
 
-    // 2. Filtres interactifs sur les projets
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
@@ -714,7 +700,6 @@
       });
     });
 
-    // 3. Animations douces à l'apparition
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const observer = new IntersectionObserver((entries) => {
@@ -730,7 +715,6 @@
       reveals.forEach(el => el.classList.add('visible'));
     }
 
-    // 4. Formulaire de contact (Validation + Mailto)
     const form = document.getElementById('contact-form');
     const feedback = document.getElementById('form-feedback');
 
@@ -758,7 +742,6 @@
       });
     }
 
-    // 5. Modales légales
     function openModal(id) {
       const modal = document.getElementById(id);
       if (modal) {
